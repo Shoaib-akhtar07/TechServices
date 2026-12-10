@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { signOut } from 'next-auth/react';
 import { LayoutDashboard, Users, Banknote, Wrench, Newspaper, Settings, ExternalLink, LogOut } from 'lucide-react';
+import { signOutToHome } from '@/lib/client/auth';
 
 const GROUPS = [
   { label: 'Overview', items: [{ href: '/admin/', label: 'Dashboard', icon: LayoutDashboard, exact: true }] },
@@ -74,7 +74,7 @@ export default function AdminNav({ user, pending = 0 }) {
             <span className="block truncate text-sm font-medium text-white">{user.name || 'Admin'}</span>
             <span className="block truncate text-xs text-slate-400" title={user.email}>{user.email}</span>
           </span>
-          <button onClick={() => signOut({ callbackUrl: '/' })} title="Log out" aria-label="Log out" className="rounded-md p-1.5 text-slate-400 hover:bg-white/10 hover:text-white">
+          <button onClick={signOutToHome} title="Log out" aria-label="Log out" className="rounded-md p-1.5 text-slate-400 hover:bg-white/10 hover:text-white">
             <LogOut className="h-4 w-4" />
           </button>
         </div>
