@@ -12,8 +12,8 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata() {
   const { plans, currency } = await getPlans();
   return {
-    title: 'Pricing – SoftServices Pro Plans',
-    description: `Unlock PDF to Word, Excel & PowerPoint, Office to PDF, OCR and PDF password tools with SoftServices Pro. From ${fmtPrice(plans.yearly.perMonth, currency)}/month. Cancel anytime.`,
+    title: 'Pricing – PdfSolution Pro Plans',
+    description: `Unlock PDF to Word, Excel & PowerPoint, Office to PDF, OCR and PDF password tools with PdfSolution Pro. From ${fmtPrice(plans.yearly.perMonth, currency)}/month. Cancel anytime.`,
     alternates: { canonical: '/pricing/' },
   };
 }

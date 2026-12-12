@@ -18,9 +18,9 @@ function ProCard({ tools }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 px-3 py-1 text-sm font-semibold text-amber-300">
-            <Crown className="h-4 w-4" /> {freeMode ? 'Office & advanced tools' : 'SoftServices Pro'}
+            <Crown className="h-4 w-4" /> {freeMode ? 'Office & advanced tools' : 'PdfSolution Pro'}
           </p>
-          <h3 className="mt-3 text-xl font-bold sm:text-2xl">{freeMode ? 'Free with a SoftServices account' : 'All Pro services in one plan'}</h3>
+          <h3 className="mt-3 text-xl font-bold sm:text-2xl">{freeMode ? 'Free with a PdfSolution account' : 'All Pro services in one plan'}</h3>
           <p className="mt-1 text-sm text-slate-300">Word, Excel, PowerPoint & PDF editors, Office conversions, OCR and PDF passwords.</p>
         </div>
         {!freeMode && (
@@ -51,7 +51,7 @@ export default function ToolGrid() {
   const freeMode = useFreeMode();
   const TOOLS = useTools();
   const hits = q.trim() ? new Set(searchTools(TOOLS, q).map((t) => t.slug)) : null;
-  // Without a search, the many "X to Y" image pages are left out (the Convert Image page links them all).
+  // Format shortcuts are discoverable by searching for an input and output format.
   const matches = (t) => (hits ? hits.has(t.slug) : !t.variant);
   const free = TOOLS.filter((t) => !t.premium && (active === 'all' || t.category === active) && matches(t));
   const pro = TOOLS.filter((t) => t.premium && (active === 'all' || active === PRO_TAB.id) && matches(t));
@@ -67,12 +67,12 @@ export default function ToolGrid() {
           aria-label="Search tools"
           className="w-full max-w-md rounded-full border border-cream-300 bg-white/90 px-5 py-3 text-sm shadow-card outline-none transition focus:border-brand-400 focus:shadow-card-hover focus:ring-4 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900 dark:focus:ring-brand-500/20"
         />
-        <div className="flex flex-wrap justify-center gap-2" role="tablist">
+        <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by tool category">
           {tabs.map((c) => (
             <button
               key={c.id}
-              role="tab"
-              aria-selected={active === c.id}
+              type="button"
+              aria-pressed={active === c.id}
               onClick={() => setActive(c.id)}
               className={`rounded-full px-4 py-2 text-sm font-medium transition duration-200 ${
                 active === c.id
@@ -91,7 +91,9 @@ export default function ToolGrid() {
         ))}
         {pro.length > 0 && <ProCard tools={pro} />}
       </div>
-      {!free.length && !pro.length && <p className="py-10 text-center text-slate-500">No tool matches “{q}”.</p>}
+      <div role="status">
+        {!free.length && !pro.length && <p className="py-10 text-center text-slate-500">No tools match your filters.</p>}
+      </div>
     </div>
   );
 }

@@ -52,7 +52,7 @@ export async function POST(req, { params }) {
   // Check access before reading the upload body.
   const { user, pro, usage } = await getAccess();
   if (!user) return fail('Please log in to use Pro tools.', 401);
-  if (!pro) return fail('This tool is part of SoftServices Pro. Please upgrade to continue.', 402);
+  if (!pro) return fail('This tool is part of PdfSolution Pro. Please upgrade to continue.', 402);
 
   if (busy()) {
     return Response.json({ error: 'Our servers are very busy right now. Please try again in a minute.' }, { status: 503, headers: { 'Retry-After': '60' } });
@@ -74,8 +74,10 @@ export async function POST(req, { params }) {
   const uploads = form.getAll('files').filter((f) => typeof f === 'object' && f.size > 0);
   if (!uploads.length) return fail('Please add a file.', 400);
   if (uploads.length > (tool.multiple ? MAX_FILES : 1)) return fail('Too many files.', 400);
+  if (uploads.reduce((bytes, file) => bytes + file.size, 0) > MAX_BYTES) {
+    return fail('Files are too large. The Pro limit is 100 MB per request.', 413);
+  }
   for (const f of uploads) {
-    if (f.size > MAX_BYTES) return fail(`"${f.name}" is larger than 100 MB.`, 413);
     if (!accepts(f.name, tool.accept)) return fail(`"${f.name}" is not a supported file type for ${tool.name}.`, 415);
   }
   if (usage.today + uploads.length > DAILY_LIMIT) {
@@ -112,7 +114,7 @@ export async function POST(req, { params }) {
     });
   } catch (e) {
     if (e instanceof UserError) return fail(e.message, e.status);
-    console.error(`[premium:${tool.slug}]`, e);
+    console.error(`[premium:${tool.slug}] Unexpected processing failure.`);
     return fail('Something went wrong while processing your file. Please try again.', 500);
   }
 }

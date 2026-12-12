@@ -3,7 +3,7 @@ namespace SoftServices.Api.Services;
 /// <summary>"App" section of appsettings.json / environment variables (App__FrontendUrl, ...).</summary>
 public class AppOptions
 {
-    public string SiteName { get; set; } = "SoftServices";
+    public string SiteName { get; set; } = "PdfSolution";
     /// <summary>Public URL of the website. Payment providers send customers back here.</summary>
     public string FrontendUrl { get; set; } = "http://localhost:3000";
     /// <summary>Origins allowed to call the API from a browser.</summary>

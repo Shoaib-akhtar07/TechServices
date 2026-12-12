@@ -40,6 +40,7 @@ function AccountButtons({ onClick }) {
 }
 
 const QUICK = [
+  { href: '/tools/', label: 'Tools directory' },
   { href: '/merge-pdf/', label: 'Merge PDF' },
   { href: '/compress-pdf/', label: 'Compress PDF' },
   { href: '/sign-pdf/', label: 'Sign PDF' },
@@ -86,7 +87,7 @@ export default function Header() {
         <Link href="/" className={`flex items-center gap-2.5 rounded-2xl px-4 py-2.5 sm:px-6 sm:py-3 ${glass}`} aria-label={`${SITE.name} home`}>
           <Logo className="h-6 w-6 sm:h-7 sm:w-7" />
           <span className="font-serif text-xl font-medium leading-none sm:text-2xl text-slate-900 dark:text-white">
-            Soft<em className="bg-gradient-to-r from-bronze-500 to-bronze-300 bg-clip-text font-semibold text-transparent">Services</em>
+            {SITE.name}
           </span>
         </Link>
 
@@ -107,7 +108,7 @@ export default function Header() {
           <nav className="hidden items-center xl:flex" aria-label="Main">
             <div onMouseLeave={() => setMega(false)}>
               <button onClick={() => setMega((v) => !v)} onMouseEnter={() => setMega(true)} aria-expanded={mega} className={`flex items-center gap-1 ${linkCls}`}>
-                All tools <ChevronDown className={`h-4 w-4 transition ${mega ? 'rotate-180' : ''}`} />
+                Categories <ChevronDown className={`h-4 w-4 transition ${mega ? 'rotate-180' : ''}`} />
               </button>
               {mega && (
                 <div className="absolute inset-x-0 top-full pt-3">
@@ -160,10 +161,11 @@ export default function Header() {
                 </div>
               </div>
             ))}
-            <div className="flex gap-6 border-t border-slate-900/10 pt-4 text-sm font-medium dark:border-white/10">
+            <div className="flex flex-wrap gap-4 border-t border-slate-900/10 pt-4 text-sm font-medium dark:border-white/10">
               <Link href="/" onClick={close} className="inline-flex items-center gap-1.5 text-brand-700 dark:text-brand-300">
                 <Home className="h-4 w-4" /> Home
               </Link>
+              <Link href="/tools/" onClick={close}>All tools</Link>
               {!freeMode && <Link href="/pricing/" onClick={close}>Pricing</Link>}
               <Link href="/blog/" onClick={close}>Blog</Link>
               {session ? <Link href="/account/" onClick={close}>My account</Link> : <Link href="/login/" onClick={close}>Log in</Link>}

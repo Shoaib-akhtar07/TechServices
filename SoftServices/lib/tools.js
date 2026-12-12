@@ -61,7 +61,7 @@ const PRO_TOOLS = [
     short: 'Turn a PDF into an editable Word (.docx) document.',
     title: 'PDF to Word Converter – Editable DOCX',
     description:
-      'Convert PDF to editable Word documents. SoftServices keeps paragraphs, font sizes and bold text so you can edit right away in Microsoft Word or Google Docs.',
+      'Convert PDF to editable Word documents. PdfSolution keeps paragraphs, font sizes and bold text so you can edit right away in Microsoft Word or Google Docs.',
     keywords: ['pdf to word', 'convert pdf to docx', 'pdf to editable word', 'pdf to doc converter'],
     accept: '.pdf',
     cta: 'Convert to Word',
@@ -76,7 +76,7 @@ const PRO_TOOLS = [
     short: 'Pull tables out of a PDF into an Excel spreadsheet.',
     title: 'PDF to Excel Converter – Extract Tables to XLSX',
     description:
-      'Convert PDF tables to Excel spreadsheets. SoftServices detects rows and columns, turns numbers into real numeric cells and puts each page on its own sheet.',
+      'Convert PDF tables to Excel spreadsheets. PdfSolution detects rows and columns, turns numbers into real numeric cells and puts each page on its own sheet.',
     keywords: ['pdf to excel', 'pdf to xlsx', 'extract table from pdf', 'convert pdf to spreadsheet'],
     accept: '.pdf',
     cta: 'Convert to Excel',
@@ -227,7 +227,7 @@ const PRO_TOOLS = [
 // Document editors: a Pro feature. Editing happens in the browser; files are generated on the server
 // (app/api/editor/export) after the subscription check.
 const EDITOR_FAQS = [
-  { q: 'Do I need a subscription?', a: 'Yes. Creating Word, Excel, PowerPoint and PDF documents is part of SoftServices Pro, together with every template, Office conversions, OCR and PDF passwords.' },
+  { q: 'Do I need a subscription?', a: 'Yes. Creating Word, Excel, PowerPoint and PDF documents is part of PdfSolution Pro, together with every template, Office conversions, OCR and PDF passwords.' },
   { q: 'Is my document saved anywhere?', a: 'Your draft is auto-saved only in this browser, on this device. When you download, the content is sent over HTTPS to build the file and is not stored on our servers.' },
 ];
 
@@ -486,7 +486,7 @@ export const TOOLS = [
     steps: ['Choose the PDF files to compress.', 'Select a compression level.', 'Click “Compress PDF” and download the smaller files.'],
     faqs: [
       { q: 'What is the difference between the levels?', a: '“Light” rewrites the file structure without touching content, so text stays selectable. “Recommended” and “Extreme” re-encode each page as an optimized image, which gives much bigger savings on scanned or image-heavy PDFs, but text is no longer selectable.' },
-      { q: 'What if the file does not get smaller?', a: 'If the compressed version would be larger than the original, SoftServices keeps your original file so you never end up with a bigger PDF.' },
+      { q: 'What if the file does not get smaller?', a: 'If the compressed version would be larger than the original, PdfSolution keeps your original file so you never end up with a bigger PDF.' },
     ],
   },
   {
@@ -497,7 +497,7 @@ export const TOOLS = [
     short: 'Fix damaged or corrupted PDFs that will not open.',
     title: 'Repair PDF Online Free – Fix Corrupted PDF Files',
     description:
-      'Repair damaged or corrupted PDF files online. SoftServices rebuilds the PDF structure and recovers readable pages — free and fully in your browser.',
+      'Repair damaged or corrupted PDF files online. PdfSolution rebuilds the PDF structure and recovers readable pages — free and fully in your browser.',
     keywords: ['repair pdf', 'fix corrupted pdf', 'pdf repair online', 'recover pdf', 'damaged pdf'],
     accept: PDF,
     multiple: true,
@@ -557,7 +557,7 @@ export const TOOLS = [
     cta: 'Convert to PDF',
     options: IMG_PDF_OPTIONS,
     steps: ['Choose your images (JPG, PNG, WebP…).', 'Arrange the order and set page size and margins.', 'Click “Convert to PDF” and download.'],
-    faqs: [{ q: 'Are phone photos rotated correctly?', a: 'Yes. SoftServices reads the photo’s orientation data so portrait pictures from your phone stay upright.' }],
+    faqs: [{ q: 'Are phone photos rotated correctly?', a: 'Yes. PdfSolution reads the photo’s orientation data so portrait pictures from your phone stay upright.' }],
   },
   {
     slug: 'png-to-pdf',
@@ -604,7 +604,7 @@ export const TOOLS = [
     short: 'Turn phone photos of documents into a clean scanned PDF.',
     title: 'Scan to PDF Online – Free Phone Scanner',
     description:
-      'Scan documents to PDF with your phone camera. Take photos of pages, and SoftServices cleans them up into a crisp black-and-white scanned PDF. No app to install.',
+      'Scan documents to PDF with your phone camera. Take photos of pages, and PdfSolution cleans them up into a crisp black-and-white scanned PDF. No app to install.',
     keywords: ['scan to pdf', 'scan document to pdf', 'phone scanner pdf', 'camera to pdf', 'scan pages online', 'document scanner online'],
     accept: IMG,
     multiple: true,
@@ -1201,15 +1201,15 @@ export const TOOLS = [
 
 // FAQs shared by every tool page (added after tool-specific ones).
 export const COMMON_FAQS = [
-  { q: 'Is SoftServices really free?', a: 'Yes. Every tool is free to use with no sign-up, no watermarks and no daily limits.' },
+  { q: 'Does this browser tool require an account?', a: 'You can use this tool without creating an account. Browser processing depends on your device’s available memory.' },
   { q: 'Are my files safe?', a: 'Your files never leave your device. All processing happens inside your browser, so nothing is uploaded to a server — not even to us.' },
-  { q: 'Does it work on mobile?', a: 'Yes. SoftServices works in any modern browser on Android, iPhone, Windows, Mac and Linux. No app install needed.' },
+  { q: 'Does it work on mobile?', a: 'Yes. PdfSolution works in any modern browser on Android, iPhone, Windows, Mac and Linux. No app install needed.' },
 ];
 
 // FAQs for Pro tools, which are processed on our server rather than in the browser.
 export const PRO_FAQS = [
-  { q: 'Do I need a subscription?', a: 'Yes. This is a SoftServices Pro tool. Pro starts at $4/month on the yearly plan and unlocks every Pro tool. All standard browser tools stay free forever.' },
-  { q: 'What happens to my uploaded files?', a: 'Files are sent over an encrypted HTTPS connection, processed in memory on our server and deleted immediately after your download is generated. We never keep copies or look at your documents.' },
+  { q: 'Do I need a subscription?', a: 'This tool requires a Pro subscription. Check the pricing page for the current plans.' },
+  { q: 'What happens to my uploaded files?', a: 'Server tools receive your files to process a request and return the result directly. Office conversions use temporary working files and attempt cleanup when the conversion finishes.' },
   { q: 'Can I cancel anytime?', a: 'Yes. Cancel from your account page in one click. You keep Pro access until the end of the period you paid for.' },
 ];
 

@@ -97,13 +97,13 @@ export function RelatedConversions({ from, to, visible }) {
   );
 }
 
-/** Every from → to pair as a grid of links (on the Convert Image hub page). */
-export function ConversionMatrix({ visible }) {
+/** Supported format pairs with links to the featured converters. */
+export function ConversionMatrix({ visible, featured }) {
   return (
     <section className="mt-16">
       <h2 className="text-3xl font-semibold">All image format conversions</h2>
       <p className="mt-3 text-slate-600 dark:text-slate-400">
-        Pick the format you have (row) and the format you need (column). Every converter runs in your browser and is free.
+        Find your input format in the left column and your output format in the header. The converter above handles the supported pairs shown below.
       </p>
       <div className="mt-6 overflow-x-auto rounded-2xl card">
         <table className="w-full min-w-[560px] text-sm">
@@ -126,10 +126,12 @@ export function ConversionMatrix({ visible }) {
                     <td key={o} className="px-3 py-2.5 text-center">
                       {i === o || !visible.has(slug) ? (
                         <span className="text-slate-300 dark:text-slate-700" aria-label="Not applicable">—</span>
-                      ) : (
+                      ) : featured.has(slug) ? (
                         <Link href={`/${slug}/`} className="font-medium text-brand-700 hover:underline dark:text-brand-300">
                           {FORMATS[i].name} → {FORMATS[o].name}
                         </Link>
+                      ) : (
+                        <span>Supported</span>
                       )}
                     </td>
                   );

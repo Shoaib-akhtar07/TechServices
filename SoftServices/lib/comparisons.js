@@ -9,9 +9,9 @@ export const COMPARISONS = [
     checked: '2026-11-11',
     title: 'iLovePDF Alternative: Free PDF Tools With No Uploads',
     description:
-      'Comparing SoftServices and iLovePDF: where your files are processed, free-plan limits, price and apps. A private, free iLovePDF alternative that works in your browser.',
+      'Comparing PdfSolution and iLovePDF: where your files are processed, free-plan limits, price and apps. A private, free iLovePDF alternative that works in your browser.',
     intro:
-      'iLovePDF is one of the best-known online PDF suites. SoftServices does the everyday jobs — merge, split, compress, convert, sign and image conversion — inside your browser instead of on a server, with no per-task file limits for those tools.',
+      'iLovePDF is one of the best-known online PDF suites. PdfSolution does the everyday jobs — merge, split, compress, convert, sign and image conversion — inside your browser instead of on a server, with no per-task file limits for those tools.',
     rows: [
       ['Price of the core tools', 'Free', 'Basic plan free; Premium US$7 per month, or US$4 per month billed yearly (US$48)'],
       ['Where your files go', 'Standard tools run in your browser: files never leave your device', 'Uploaded to iLovePDF servers; kept for up to 2 hours'],
@@ -31,7 +31,7 @@ export const COMPARISONS = [
       'Converts images between JPG, PNG, WebP, GIF, BMP and ICO, and opens AVIF and SVG.',
     ],
     verdict:
-      'Choose iLovePDF if you want installed desktop or mobile apps or team accounts. Choose SoftServices if you would rather not upload documents at all, or keep hitting the free plan’s file limits.',
+      'Choose iLovePDF if you want installed desktop or mobile apps or team accounts. Choose PdfSolution if you would rather not upload documents at all, or keep hitting the free plan’s file limits.',
     sources: [
       ['iLovePDF pricing', 'https://www.ilovepdf.com/pricing'],
       ['iLovePDF FAQ (file retention)', 'https://www.ilovepdf.com/help/faq'],
@@ -44,7 +44,7 @@ export const COMPARISONS = [
     checked: '2026-11-11',
     title: 'PDF24 Alternative: Private PDF Tools That Run in Your Browser',
     description:
-      'Comparing SoftServices and PDF24 Tools: where files are processed, ads, limits and offline use. A free PDF24 alternative with no uploads for everyday PDF and image tasks.',
+      'Comparing PdfSolution and PDF24 Tools: where files are processed, ads, limits and offline use. A free PDF24 alternative with no uploads for everyday PDF and image tasks.',
     intro:
       'PDF24 Tools is a popular free PDF toolbox from Germany. Both are free for everyday tasks; the main difference is where your files are processed.',
     rows: [
@@ -64,7 +64,7 @@ export const COMPARISONS = [
       'Converts images between JPG, PNG, WebP, GIF, BMP and ICO, and opens AVIF and SVG.',
     ],
     verdict:
-      'Choose PDF24 if you work on Windows and want installed offline software. Choose SoftServices if you want files to stay on your device on any system, straight from the browser.',
+      'Choose PDF24 if you work on Windows and want installed offline software. Choose PdfSolution if you want files to stay on your device on any system, straight from the browser.',
     sources: [
       ['PDF24 Tools home page', 'https://tools.pdf24.org/en/'],
       ['PDF24 Tools FAQ (file deletion)', 'https://tools.pdf24.org/en/faq'],

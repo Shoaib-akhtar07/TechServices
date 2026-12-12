@@ -8,7 +8,8 @@ import { SITE } from '@/lib/site';
 export const dynamic = 'force-static';
 
 const SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes';
-const PRIVATE = ['/api/', '/account/', '/admin/', '/login/', '/signup/', '/search/'];
+// Public noindex pages stay crawlable so engines can see their directives.
+const PRIVATE = ['/api/', '/account/', '/admin/'];
 
 const group = (agents, comment) =>
   [`# ${comment}`, ...agents.map((a) => `User-agent: ${a}`), SIGNAL, 'Allow: /', ...PRIVATE.map((p) => `Disallow: ${p}`)].join('\n');

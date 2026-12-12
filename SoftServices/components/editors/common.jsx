@@ -155,7 +155,7 @@ export function TemplatePicker({ kind, onPick, onClose }) {
         {error && <p className="mt-4 text-sm text-rose-600">{error}</p>}
         {!pro && (
           <p className="mt-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
-            Pro templates are included with SoftServices Pro.{' '}
+            Pro templates are included with PdfSolution Pro.{' '}
             <Link href="/pricing/" className="font-semibold underline">
               See plans
             </Link>

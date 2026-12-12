@@ -13,11 +13,11 @@ export default async function About() {
     <StaticPage
       title={`About ${SITE.name}`}
       blocks={[
-        { p: `${SITE.name} is a toolkit of ${TOOLS.filter((t) => !t.premium).length} free PDF and image tools built around one idea: your documents are yours. Instead of uploading files to a remote server, every free tool runs directly in your web browser. For jobs that need more power — Office conversions, OCR and PDF passwords — SoftServices Pro processes files on our server and deletes them immediately.` },
+        { p: `${SITE.name} offers ${TOOLS.filter((t) => !t.premium).length} browser tools for PDFs and images, including merging, compression and signing. Office conversions, OCR and PDF password tools use server processing. You can check the [privacy policy](/privacy/) for details.` },
         { h2: 'What we believe' },
         { ul: ['Everyday document tasks should be free.', 'Privacy should be the default, not a premium feature.', 'Tools should be fast, simple and work on any device.'] },
         { h2: 'How it works' },
-        { p: 'We use open-source libraries such as pdf-lib and Mozilla’s pdf.js to read, edit and create documents locally. When you close the tab, nothing remains.' },
+        { p: 'Browser tools use libraries such as pdf-lib and Mozilla’s PDF.js to read and modify files on your device. Document editors can store drafts in your browser and use the server to generate exports.' },
         { p: 'Have an idea for a new tool? [Get in touch](/contact/).' },
       ]}
     />

@@ -9,11 +9,11 @@
     /* Warm glow at the top of every page, behind the floating header. */
     background-image: linear-gradient(to bottom, #f6efe3, rgba(250, 247, 241, 0) 640px);
     background-repeat: no-repeat;
-    font-family: var(--font-display), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   }
   .dark body { background-image: radial-gradient(ellipse at top, rgba(154, 118, 70, 0.16), transparent 640px); }
   /* Page and section headings use the serif display face. */
-  h1, h2 { font-family: var(--font-serif), Georgia, serif; letter-spacing: -0.01em; }
+  h1, h2 { font-family: Georgia, serif; letter-spacing: -0.01em; }
 }
 
 @keyframes home-in {

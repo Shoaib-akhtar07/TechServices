@@ -30,8 +30,8 @@ export default function ProGate({ name, slug, loggedIn }) {
       <h2 className="mt-5 text-3xl font-semibold">{name} is a Pro tool</h2>
       <p className="mx-auto mt-2 max-w-lg text-slate-600 dark:text-slate-400">
         {loggedIn
-          ? 'Upgrade to SoftServices Pro to unlock this tool and every other Pro feature.'
-          : 'Log in with a SoftServices Pro account to use this tool, or create one in under a minute.'}
+          ? 'Upgrade to PdfSolution Pro to unlock this tool and every other Pro feature.'
+          : 'Log in with a PdfSolution Pro account to use this tool, or create one in under a minute.'}
       </p>
       <ul className="mx-auto mt-6 grid max-w-lg gap-2 text-left text-sm sm:grid-cols-2">
         {PRO_FEATURES.map((f) => (

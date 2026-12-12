@@ -1,6 +1,6 @@
 {
-  "name": "SoftServices – Free Online PDF Tools",
-  "short_name": "SoftServices",
+  "name": "PdfSolution – Free Online PDF Tools",
+  "short_name": "PdfSolution",
   "description": "Merge, split, compress, convert and sign PDFs privately in your browser.",
   "start_url": "/",
   "display": "standalone",

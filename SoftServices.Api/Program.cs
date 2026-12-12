@@ -74,7 +74,7 @@ builder.Services.AddRateLimiter(o =>
 // ---------- API docs at /docs ----------
 builder.Services.AddOpenApi(o => o.AddDocumentTransformer((doc, _, _) =>
 {
-    doc.Info = new OpenApiInfo { Title = "SoftServices API", Version = "v1", Description = "Accounts, subscriptions & payments (Stripe, PayPal, manual) and articles." };
+    doc.Info = new OpenApiInfo { Title = "PdfSolution API", Version = "v1", Description = "Accounts, subscriptions & payments (Stripe, PayPal, manual) and articles." };
     doc.Components ??= new OpenApiComponents();
     doc.Components.SecuritySchemes = new Dictionary<string, IOpenApiSecurityScheme>
     {
@@ -138,6 +138,69 @@ using (var scope = app.Services.CreateScope())
         return 0;
     }
 
+    // Seed or recover an admin account without putting a password in environment variables or shell history.
+    if (args.Length >= 1 && args[0] is "seed-admin" or "recover-admin")
+    {
+        var email = args.ElementAtOrDefault(1)?.Trim().ToLowerInvariant();
+        if (string.IsNullOrWhiteSpace(email) || !System.Text.RegularExpressions.Regex.IsMatch(email, @"^[^\s@]+@[^\s@]+\.[^\s@]+$"))
+        {
+            Console.Error.WriteLine("Provide a valid email address for the admin account.");
+            return 1;
+        }
+        if (Console.IsInputRedirected)
+        {
+            Console.Error.WriteLine("Run this command in an interactive terminal so the new password can be entered securely.");
+            return 1;
+        }
+
+        static string ReadHiddenPassword(string prompt)
+        {
+            Console.Write(prompt);
+            var password = new List<char>();
+            while (true)
+            {
+                var key = Console.ReadKey(intercept: true);
+                if (key.Key == ConsoleKey.Enter)
+                {
+                    Console.WriteLine();
+                    return new string(password.ToArray());
+                }
+                if (key.Key == ConsoleKey.Backspace)
+                {
+                    if (password.Count > 0) password.RemoveAt(password.Count - 1);
+                    continue;
+                }
+                if (!char.IsControl(key.KeyChar)) password.Add(key.KeyChar);
+            }
+        }
+
+        var user = await db.Users.FirstOrDefaultAsync(x => x.Email == email);
+        var newPassword = ReadHiddenPassword("New password (12-72 characters): ");
+        if (newPassword.Length is < 12 or > 72)
+        {
+            Console.Error.WriteLine("The password must be 12 to 72 characters.");
+            return 1;
+        }
+        var confirmation = ReadHiddenPassword("Confirm new password: ");
+        if (!string.Equals(newPassword, confirmation, StringComparison.Ordinal))
+        {
+            Console.Error.WriteLine("The passwords do not match.");
+            return 1;
+        }
+
+        var created = user is null;
+        user ??= new User { Email = email, Name = "Admin" };
+        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword, 12);
+        user.Role = Roles.Admin;
+        user.SuspendedAt = null;
+        if (created) db.Users.Add(user);
+        await db.SaveChangesAsync();
+        Console.WriteLine(created
+            ? $"Admin account seeded for {email}."
+            : $"Admin account recovered for {email}; its password was reset and suspension cleared.");
+        return 0;
+    }
+
     // dotnet run -- import-prisma ../SoftServices/prisma/dev.db   (copy data from the old Next.js database)
     if (args.Length >= 2 && args[0] == "import-prisma")
         return await PrismaImport.RunAsync(db, app.Services.GetRequiredService<SettingsService>(), args[1]);
@@ -187,7 +250,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapOpenApi();
-app.MapScalarApiReference("/docs", o => o.WithTitle("SoftServices API"));
+app.MapScalarApiReference("/docs", o => o.WithTitle("PdfSolution API"));
 app.MapGet("/", () => Results.Redirect("/docs")).ExcludeFromDescription();
 app.MapGet("/health", () => Results.Ok(new { ok = true })).ExcludeFromDescription();
 app.MapControllers();

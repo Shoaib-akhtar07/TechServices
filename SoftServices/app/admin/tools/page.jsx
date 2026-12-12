@@ -11,7 +11,7 @@ const BACK = '/admin/tools/';
 const FIELDS = [
   { key: 'name', label: 'Name', hint: 'Menus, cards and the page heading' },
   { key: 'short', label: 'Short description', hint: 'Under the name on tool cards' },
-  { key: 'title', label: 'Google title', hint: 'Best under 50 characters (“| SoftServices” is added)' },
+  { key: 'title', label: 'Google title', hint: 'Best under 50 characters (“| PdfSolution” is added)' },
   { key: 'description', label: 'Google description', hint: 'Best 120–160 characters', textarea: true },
 ];
 

@@ -104,7 +104,7 @@ export default async function AdminDashboard({ searchParams }) {
     <>
       <PageTitle
         eyebrow={new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-        sub="Here is what is happening with SoftServices."
+        sub="Here is what is happening with PdfSolution."
         actions={
           <>
             <Link href="/admin/blog/new/" className={smallBtn}>

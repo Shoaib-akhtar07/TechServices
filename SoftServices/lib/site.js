@@ -1,11 +1,11 @@
 // Change these values before going live (domain, socials, email).
 export const SITE = {
-  name: 'SoftServices',
+  name: 'PdfSolution',
   // Set NEXT_PUBLIC_SITE_URL to the live domain (e.g. https://www.example.com) in production.
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.softservices.com').replace(/\/+$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://pdfsolutbtools.com').replace(/\/+$/, ''),
   tagline: 'Free online PDF tools — fast, private, no sign-up',
   description:
-    'Free online PDF tools: merge, split, compress, convert, sign, redact and edit PDFs in your browser. Private — no uploads, no watermarks.',
+    'Merge, split, compress and sign PDFs in your browser. Access Office conversions, OCR and PDF password tools with an account.',
   email: 'support@softservices.com',
   twitter: '@softservices',
   // Company that built the site, credited in the footer.

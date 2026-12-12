@@ -90,7 +90,7 @@ export default async function Account({ searchParams }) {
           ) : paid ? (
             <>
               <p className="mt-3 flex items-center gap-2 text-lg font-bold">
-                <Crown className="h-5 w-5 text-amber-500" /> SoftServices Pro · {PLANS[sub.plan]?.label}
+                <Crown className="h-5 w-5 text-amber-500" /> PdfSolution Pro · {PLANS[sub.plan]?.label}
               </p>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {prepaid

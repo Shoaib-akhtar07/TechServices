@@ -1,6 +1,6 @@
-# SoftServices.Api — .NET 10 backend
+# PdfSolution API — .NET 10 backend
 
-ASP.NET Core Web API for the SoftServices site: accounts, Pro subscriptions with **Stripe**,
+ASP.NET Core Web API for PdfSolution: accounts, Pro subscriptions with **Stripe**,
 **PayPal** and **manual (Bank / JazzCash / Easypaisa)** payments, an **article (blog) system**, and
 the admin panel API. It follows the same rules as the Next.js backend in `../SoftServices`.
 
@@ -19,6 +19,16 @@ Make an admin: register through `POST /api/auth/register`, then
 ```bash
 dotnet run -- make-admin you@example.com
 # production / Docker:  dotnet SoftServices.Api.dll make-admin you@example.com
+```
+
+Seed a new admin account, or recover an existing one, from an interactive terminal. The command creates
+the account if needed; otherwise it resets its password, restores the admin role, and clears suspension.
+The new password is entered twice without being echoed or placed in shell history. Use a unique password
+and do not share it.
+
+```bash
+dotnet run -- seed-admin you@example.com
+# production / Docker Compose:  docker compose exec -it api dotnet SoftServices.Api.dll seed-admin you@example.com
 ```
 
 Other server commands (run in this folder; in Docker use `dotnet SoftServices.Api.dll …`):

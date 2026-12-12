@@ -6,7 +6,7 @@ import ToolIcon from '@/components/ToolIcon';
 
 export const metadata = {
   title: 'Search',
-  description: 'Search every SoftServices tool and guide.',
+  description: 'Search every PdfSolution tool and guide.',
   robots: { index: false, follow: true },
 };
 

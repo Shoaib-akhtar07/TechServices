@@ -17,7 +17,7 @@ export async function toXlsx(wb, title = 'Workbook') {
   const ExcelJS = (await import('exceljs')).default;
   const values = computeWorkbook(wb);
   const book = new ExcelJS.Workbook();
-  book.creator = 'SoftServices';
+  book.creator = 'PdfSolution';
   book.title = title;
   wb.sheets.forEach((sheet, si) => {
     const ws = book.addWorksheet(sheet.name.slice(0, 31) || `Sheet${si + 1}`);
@@ -75,7 +75,7 @@ export async function toSheetPdf(wb, title = 'Workbook') {
   const values = computeWorkbook(wb);
   const doc = await PDFDocument.create();
   doc.setTitle(title);
-  doc.setCreator('SoftServices');
+  doc.setCreator('PdfSolution');
   const F = {
     r: await doc.embedFont(StandardFonts.Helvetica),
     b: await doc.embedFont(StandardFonts.HelveticaBold),

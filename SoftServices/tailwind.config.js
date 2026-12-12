@@ -17,8 +17,8 @@ module.exports = {
         'btn-light-hover': 'inset 0 1px 0 #ffffff, 0 2px 4px rgba(61,42,23,0.08), 0 12px 22px -8px rgba(61,42,23,0.24)',
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
-        display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['Georgia', 'serif'],
+        display: ['ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         bronze: { 300: '#d9bf94', 400: '#b8955f', 500: '#9a7646', 600: '#7d5e37', 900: '#3d2a17' },

@@ -1,8 +1,8 @@
 import './globals.css';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HomeButton from '@/components/HomeButton';
+import Analytics from '@/components/Analytics';
 import JsonLd from '@/components/JsonLd';
 import { RichInline } from '@/components/RichText';
 import Providers from '@/components/Providers';
@@ -10,9 +10,6 @@ import SiteChrome from '@/components/SiteChrome';
 import { SITE } from '@/lib/site';
 import { getSite, listTools } from '@/lib/server/content';
 import { organizationSchema } from '@/lib/business';
-
-const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' });
-const display = Jost({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-display', display: 'swap' });
 
 // Pages re-read admin changes at least this often (saving in the admin panel refreshes them at once).
 export const revalidate = 300;
@@ -27,8 +24,6 @@ export async function generateMetadata() {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  keywords: ['pdf tools', 'online pdf editor', 'merge pdf', 'compress pdf', 'pdf converter', 'free pdf tools'],
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: SITE.name,
@@ -63,7 +58,7 @@ export default async function RootLayout({ children }) {
   // Only what menus and the tool grid need goes to the browser.
   const toolList = tools.map(({ slug, name, short, icon, category, premium, keywords, variant }) => ({ slug, name, short, icon, category, premium: !!premium, keywords: keywords || [], variant: !!variant }));
   return (
-    <html lang="en" className={`${serif.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd
@@ -99,6 +94,7 @@ export default async function RootLayout({ children }) {
           <main id="main">{children}</main>
           <SiteChrome>
             <Footer />
+            <Analytics />
             <HomeButton />
           </SiteChrome>
         </Providers>

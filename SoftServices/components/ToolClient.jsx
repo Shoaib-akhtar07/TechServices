@@ -6,6 +6,7 @@ import { getTool } from '@/lib/tools';
 import { formatBytes } from '@/lib/format';
 import SignaturePad from './SignaturePad';
 import ProGate from './ProGate';
+import { trackToolEvent } from './Analytics';
 
 // Heavy PDF libraries load only once the user adds a file (keeps pages fast for SEO / Core Web Vitals).
 const loadLib = () => import('@/lib/processors');
@@ -106,6 +107,7 @@ export default function ToolClient({ slug }) {
     }
     setStatus('working');
     setProgress('Starting…');
+    trackToolEvent('tool_started', slug);
     try {
       let out;
       if (premium) {
@@ -116,10 +118,12 @@ export default function ToolClient({ slug }) {
       }
       setResults(out);
       setStatus('done');
+      trackToolEvent('tool_succeeded', slug);
     } catch (e) {
       console.error(e);
       setError(e.message || 'Something went wrong while processing your file.');
       setStatus('idle');
+      trackToolEvent('tool_failed', slug);
     }
   };
 
@@ -148,6 +152,7 @@ export default function ToolClient({ slug }) {
     a.href = url;
     a.download = r.name;
     a.click();
+    trackToolEvent('tool_download', slug);
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
 
@@ -161,7 +166,7 @@ export default function ToolClient({ slug }) {
       used.add(n);
       zip.file(n, r.blob);
     }
-    download({ name: `${slug}-softservices.zip`, blob: await zip.generateAsync({ type: 'blob' }) });
+    download({ name: `${slug}-pdfsolution.zip`, blob: await zip.generateAsync({ type: 'blob' }) });
   };
 
   const reset = () => {
@@ -178,7 +183,7 @@ export default function ToolClient({ slug }) {
       <div className="rounded-3xl card p-6 sm:p-10">
         <h2 className="text-center text-3xl font-semibold">Your files are ready 🎉</h2>
         <p className="mt-2 text-center text-slate-600 dark:text-slate-400">
-          {premium ? 'Processed on our secure server — your files have already been deleted.' : 'Processed locally on your device — nothing was uploaded.'}
+          {premium ? 'Processed on the server. Your download is ready.' : 'Processed locally on your device.'}
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           {results.length > 1 ? (

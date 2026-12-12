@@ -19,11 +19,11 @@ export default async function Footer() {
             <Link href="/" className="flex items-center gap-2.5">
               <Logo className="h-7 w-7" />
               <span className="font-serif text-2xl font-medium leading-none text-slate-900 dark:text-white">
-                Soft<em className="bg-gradient-to-r from-brand-500 to-brand-300 bg-clip-text font-semibold text-transparent">Services</em>
+                {SITE.name}
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Free, private PDF and image tools that run entirely in your browser. No uploads, no sign-up, no watermarks.
+              Merge, split, compress and sign PDFs in your browser. Sign in for advanced document tools.
             </p>
             {hasOffice(site.business) && (
               <address className="mt-4 text-sm not-italic leading-relaxed text-slate-600 dark:text-slate-400">
@@ -37,6 +37,7 @@ export default async function Footer() {
               </address>
             )}
             <ul className="mt-6 space-y-2">
+              <li><Link href="/tools/" className={linkCls}>All tools</Link></li>
               <li><Link href="/about/" className={linkCls}>About</Link></li>
               <li><Link href="/blog/" className={linkCls}>Blog &amp; guides</Link></li>
               {!site.freeMode && <li><Link href="/pricing/" className={linkCls}>Pricing</Link></li>}

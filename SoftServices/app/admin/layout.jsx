@@ -23,7 +23,7 @@ export default async function AdminLayout({ children }) {
             <Link href="/admin/" className="flex items-center gap-3">
               <Logo className="h-9 w-9" />
               <span>
-                <span className="block font-display text-[15px] font-semibold leading-tight text-white">SoftServices</span>
+                <span className="block font-display text-[15px] font-semibold leading-tight text-white">PdfSolution</span>
                 <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-brand-300">Admin console</span>
               </span>
             </Link>

@@ -1,7 +1,7 @@
 import StaticPage from '@/components/StaticPage';
 import { SITE } from '@/lib/site';
 
-export const metadata = { title: 'Privacy Policy', description: `How ${SITE.name} handles your data and files: browser tools never upload them, and server tools delete them as soon as your download is ready.`, alternates: { canonical: '/privacy/' } };
+export const metadata = { title: 'Privacy Policy', description: `How ${SITE.name} handles documents, accounts, payments and optional analytics.`, alternates: { canonical: '/privacy/' }, robots: { index: false, follow: true } };
 
 export default function Privacy() {
   return (
@@ -12,13 +12,17 @@ export default function Privacy() {
         { h2: 'Free tools' },
         { p: `Files you open with the free ${SITE.name} tools are processed entirely inside your browser. They are not uploaded to, stored on or transmitted to our servers or any third party.` },
         { h2: 'Pro tools' },
-        { p: 'Pro tools (PDF to Word/Excel/PowerPoint, Office to PDF, OCR, Protect and Unlock PDF) need server processing. Your file is sent over an encrypted HTTPS connection, processed in memory and in a temporary folder, and deleted as soon as the result is returned to you. We do not keep copies, read your documents or use them to train any model. Passwords you enter for Protect/Unlock PDF are used only for that request and are never stored.' },
+        { p: 'Office conversions, OCR and PDF password tools send files to the server and return the result in the same request. Office conversions use temporary working files and attempt cleanup when the conversion finishes or fails. The password tools use the password you provide to process that request.' },
+        { h2: 'Document editors' },
+        { p: 'Drafts can be saved in your browser. Exporting a document sends its contents to the server to generate the download.' },
         { h2: 'Your account' },
         { p: 'When you create an account we store your name, email address and a securely hashed password (we never store the password itself), plus your subscription status.' },
         { h2: 'Payments' },
-        { p: 'Payments are handled by Stripe. Your card details go directly to Stripe and never touch our servers. We receive only your subscription status, plan and renewal date. See Stripe’s privacy policy for details.' },
+        { p: 'When available, Stripe and PayPal handle payment details on their checkout pages. We keep account and transaction records to manage subscriptions. For manual payments, we also receive the payment details you submit for review.' },
         { h2: 'Cookies and local storage' },
-        { p: 'We use a strictly necessary session cookie to keep you logged in, and local storage to remember your light/dark theme. If we add analytics or advertising, this policy will be updated to name the providers.' },
+        { p: 'We use a session cookie to keep you logged in and local storage to remember your theme and analytics preference.' },
+        { h2: 'Optional analytics' },
+        { p: 'If you enable analytics in the footer, Google Analytics receives page views and tool activity, including which tool you used and whether a job succeeded. The app omits filenames, document contents and processing error messages from these events. Google Analytics can use cookies to measure visits. Use the same footer control to stop future collection in this browser.' },
         { h2: 'Deleting your data' },
         { p: `Email ${SITE.email} from your account address to delete your account and all associated data.` },
       ]}

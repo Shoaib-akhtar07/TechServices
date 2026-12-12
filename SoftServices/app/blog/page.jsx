@@ -3,7 +3,7 @@ import { listPosts } from '@/lib/server/content';
 
 export const metadata = {
   title: 'PDF Guides & Tips Blog',
-  description: 'Step-by-step guides for merging, compressing, signing and converting PDF files — free tips from the SoftServices team.',
+  description: 'Step-by-step guides for merging, compressing, signing and converting PDF files — free tips from the PdfSolution team.',
   alternates: { canonical: '/blog/' },
 };
 

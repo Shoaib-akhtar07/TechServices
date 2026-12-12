@@ -1,4 +1,4 @@
-# SoftServices – Free + Pro online PDF tools
+# PdfSolution – Free + Pro online PDF tools
 
 - **22 free tools** that run 100% in the browser (no uploads, no account).
 - **9 Pro tools** for subscribers, processed on the server:
@@ -48,8 +48,11 @@ Payment setup (Stripe, PayPal, manual) and all endpoints are described in `../So
 ## Deploy
 
 Run both services (see each Dockerfile). The website needs `API_URL` (e.g. `http://api:8080` on a private
-network), `NEXTAUTH_URL` and `NEXTAUTH_SECRET`. The API does not need to be public — payment webhooks reach it
-through the website. Word/Excel/PowerPoint → PDF needs LibreOffice, which the website `Dockerfile` installs.
+network), `NEXTAUTH_URL` (the public HTTPS origin in production) and `NEXTAUTH_SECRET`. Docker Compose
+defaults `NEXTAUTH_URL` to `SITE_URL` (or `https://pdfsolutbtools.com`); set `NEXTAUTH_URL` explicitly if
+the production domain differs. The local Compose override uses `http://localhost:3080`. The API does not
+need to be public — payment webhooks reach it through the website. Word/Excel/PowerPoint → PDF needs
+LibreOffice, which the website `Dockerfile` installs.
 
 ## Before going live (SEO)
 

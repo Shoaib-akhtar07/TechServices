@@ -34,7 +34,10 @@ async function loadPdf(file) {
 
 async function openPdfjs(file) {
   const pdfjs = await getPdfjs();
-  return pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  return pdfjs.getDocument({
+    data: new Uint8Array(await file.arrayBuffer()),
+    isEvalSupported: false,
+  }).promise;
 }
 
 export async function pageCount(file) {

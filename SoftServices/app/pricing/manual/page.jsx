@@ -30,7 +30,7 @@ export default async function ManualPayment({ searchParams }) {
       </Link>
       <h1 className="mt-4 text-4xl font-semibold">{manual.label}</h1>
       <p className="mt-2 text-slate-600 dark:text-slate-400">
-        SoftServices Pro · {plans[plan].label} — <strong className="text-slate-900 dark:text-white">{amount}</strong>
+        PdfSolution Pro · {plans[plan].label} — <strong className="text-slate-900 dark:text-white">{amount}</strong>
       </p>
 
       {pending ? (

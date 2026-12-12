@@ -1,4 +1,4 @@
-# SoftServices
+# PdfSolution
 
 Online PDF tools with free and Pro plans.
 
@@ -39,3 +39,5 @@ The backend needs `Auth:Secret` (32+ random characters). For local runs put it i
 Make an admin: sign up on the website, then `cd SoftServices.Api && dotnet run -- make-admin you@example.com`.
 
 Details: [website README](SoftServices/README.md) · [API README](SoftServices.Api/README.md)
+
+Search verification, analytics, and editorial planning are documented in the [search and growth guide](SoftServices/SEO-GROWTH.md).

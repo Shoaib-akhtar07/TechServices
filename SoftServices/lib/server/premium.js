@@ -163,7 +163,9 @@ async function officeToPdf([f]) {
     const pages = (await PDFDocument.load(out)).getPageCount();
     return { name: `${baseName(f.name)}.pdf`, bytes: out, mime: 'application/pdf', info: `${pages} page${pages > 1 ? 's' : ''}` };
   } finally {
-    fs.rm(dir, { recursive: true, force: true }).catch(() => {});
+    await fs.rm(dir, { recursive: true, force: true, maxRetries: 3 }).catch(() => {
+      console.error('[office-to-pdf] Temporary directory cleanup failed.');
+    });
   }
 }
 
@@ -207,7 +209,7 @@ export const SERVER_PROCESSORS = {
       page.cleanup();
     }
     await pdf.destroy();
-    const doc = new Document({ creator: 'SoftServices', sections: [{ children }] });
+    const doc = new Document({ creator: 'PdfSolution', sections: [{ children }] });
     const bytes = await Packer.toBuffer(doc);
     return {
       name: `${baseName(f.name)}.docx`,
@@ -221,7 +223,7 @@ export const SERVER_PROCESSORS = {
     const ExcelJS = require('exceljs');
     const pdf = await openPdf(f.bytes);
     const wb = new ExcelJS.Workbook();
-    wb.creator = 'SoftServices';
+    wb.creator = 'PdfSolution';
     let rowsTotal = 0;
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);
