@@ -81,6 +81,20 @@ export default function ComparisonPage({ params }) {
           <Link href="/" className="btn-primary mt-5 inline-flex">Try {SITE.name} free</Link>
         </section>
 
+        {c.workflows && (
+          <section className="mt-12">
+            <h2 className="text-2xl font-semibold">Try these PDF tasks</h2>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+              {c.workflows.map((workflow) => (
+                <li key={workflow.slug} className="rounded-2xl card p-5">
+                  <Link href={`/${workflow.slug}/`} className="font-semibold text-brand-700 hover:underline dark:text-brand-300">{workflow.label}</Link>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{workflow.text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <h2 className="mt-14 text-3xl font-semibold">{SITE.name} vs {c.competitor} at a glance</h2>
         <div className="mt-6 overflow-x-auto rounded-2xl card">
           <table className="w-full min-w-[560px] text-left text-sm">

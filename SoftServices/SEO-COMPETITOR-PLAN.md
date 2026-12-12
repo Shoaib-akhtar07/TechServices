@@ -1,111 +1,46 @@
-# SoftServices – Competitor & SEO Plan
+# PdfSolution competitor and SEO plan
 
-Prepared by NextTech Sol · 28 October 2026
+Reviewed 12 December 2026. Scope covers public product pages and documentation for ten competitors. Search volume, traffic estimates, conversion rates and live Google positions require separate data.
 
-## 1. Who we are competing with
+## Primary competitor: iLovePDF
 
-| Site | What it really is | Threat |
-|---|---|---|
-| **ilovepdf.com** | The market leader for free online PDF tools. About 30 PDF tools, 25 languages, apps, API. | Main competitor for every "merge / compress / convert PDF" search. |
-| **adobe.com/acrobat/online** | Adobe's free online tools (~50), many AI features (chat with PDF, summarise), very strong brand and domain. | Wins brand-trust searches; hard to outrank on head terms. |
-| **get.adobe.com/reader** | Download page for the Acrobat Reader desktop app, not an online tool. | Competes only for "PDF reader / open PDF" searches. |
-| **softservice.org** | **Not a PDF site.** A software-development outsourcing company. | **Brand risk:** its name is almost identical to "SoftServices". People searching for us may land on them, and Google may mix the two up. See section 5. |
+iLovePDF combines task-specific tool pages with desktop and mobile apps, cloud imports, saved workflows and an education offer. Its published Basic limits are 25 files per merge, two per compression task and one per split task. Its FAQ says uploaded documents are retained for up to two hours. The desktop app also supports offline work. [Tools and apps](https://www.ilovepdf.com/) ? [Plan limits](https://www.ilovepdf.com/pricing) ? [File retention](https://www.ilovepdf.com/help/faq)
 
-## 2. Tool coverage after this update
+PdfSolution can compete on a narrower set of jobs where on-device processing matters. The browser handles Merge, Compress, Split, Extract Pages and Redact. Device memory still constrains large files. OCR and Office conversions require an account and use the server.
 
-SoftServices now has **47 tools** (was 35). New in this update:
+## 10-competitor benchmark
 
-| New tool | Matches competitor tool | Where it runs |
-|---|---|---|
-| Crop PDF | iLovePDF, Adobe | Browser |
-| Add Text to PDF | Adobe | Browser |
-| Redact PDF (true redaction, text removed) | iLovePDF | Browser |
-| Compare PDF (green/red report) | iLovePDF | Browser |
-| PDF to Markdown | iLovePDF | Browser |
-| Scan to PDF (phone camera + scan clean-up) | iLovePDF | Browser |
-| PNG to PDF, Image to PDF | Adobe | Browser |
-| HTML to PDF | iLovePDF | Server (LibreOffice) |
-| Crop Image, Rotate Image, Watermark Image | iLoveIMG | Browser |
+| Competitor | Published strength | What PdfSolution should prioritize |
+| --- | --- | --- |
+| 1. iLovePDF | Broad tool suite, offline desktop, mobile, workflows, cloud import and education. [Official](https://www.ilovepdf.com/) | Win specific privacy queries with working tools, screenshots and sample files. Measure desktop/mobile completion before building native apps. |
+| 2. Smallpdf | Free downloads have limits. Pro adds strong compression, text editing and OCR. [Official](https://smallpdf.com/pricing) | Show input size, output size and readable settings on Compress PDF. Track failures and downloads by device. |
+| 3. Adobe Acrobat | Online quick actions alongside editing, e-signing and AI products. [Official](https://www.adobe.com/acrobat/online.html) | Spell out what signing, adding text and redaction actually do. Use sample workflows to build confidence. |
+| 4. PDF24 | Free online tools and offline Creator. Its online FAQ documents one-hour file deletion. [Official](https://tools.pdf24.org/en/faq) | Make the browser-only file path obvious across desktop and mobile. Check low-memory handsets with representative files. |
+| 5. Sejda | Editing, form filling and specialized splitting by bookmarks. [Official](https://www.sejda.com/upgrade) | Improve page-range examples and validate demand for visual page selection, bookmark splitting and form filling. |
+| 6. PDFgear | Free downloadable software, online quick tools and an associated signature-request product. [Official](https://www.pdfgear.com/) | Keep common tools usable without an account. Test the entire mobile workflow, including download. |
+| 7. PDF Candy | Broad converter catalog including HEIC, EPUB and niche formats. [Official](https://pdfcandy.com/) | Validate iPhone photo workflows and format demand before adding more converter pages. |
+| 8. PDF2Go | Cloud imports, batch processing, a ZIP download and team options. [Official](https://www.pdf2go.com/pricing) | Improve local batch feedback and next-step links before taking on integrations. |
+| 9. Soda PDF | Desktop and web products, document editing, conversion and AI tools. [Official](https://www.sodapdf.com/) | Keep frequent tasks quick and validate demand before adding a complex editor. |
+| 10. PDFescape | Browser-based form filling and annotation, plus a Windows editor. [Official](https://www.pdfescape.com/) | Treat form filling as a separate product gap from adding text or a drawn signature. |
 
-**Where SoftServices is already ahead**
+The privacy-specific results also surface smaller browser tools such as Toffeekit, docstack and QuietPDF. On-device processing is the starting point. Making the full task easy to verify on a phone gives people a reason to choose PdfSolution. [Toffeekit](https://toffeekit.com/alternatives/ilovepdf) ? [docstack](https://docstack.tools/) ? [QuietPDF](https://quietpdf.app/)
 
-- Most tools run **inside the browser**, so files are never uploaded. iLovePDF and Adobe upload every file. This is our main selling point and should be in every headline.
-- **Free mode:** Office conversions, OCR, protect/unlock and the Word/Excel/PowerPoint editors are free with an account. Adobe and iLovePDF limit these or charge for them.
-- **Urdu and Hindi OCR**, which neither competitor promotes.
-- **No watermarks and no daily task limits** on browser tools. iLovePDF limits free tasks.
+## First search targets
 
-**Still missing (next phase)**
+| Search intent | Existing landing page | What to prove on the page |
+| --- | --- | --- |
+| merge PDF without uploading | [Merge PDF](https://pdfsolutiobtools.com/merge-pdf/) | Page order and download with test files on a phone. |
+| compress PDF without uploading | [Compress PDF](https://pdfsolutiobtools.com/compress-pdf/) | File size before and after, plus a readable sample for each setting. |
+| split PDF by page range online | [Split PDF](https://pdfsolutiobtools.com/split-pdf/) | A numbered document with a worked range and the files it produces. |
+| extract selected pages from PDF | [Extract Pages](https://pdfsolutiobtools.com/extract-pages/) | Page positions for a PDF with a cover and printed page numbers. |
+| iLovePDF alternative without uploads | [iLovePDF comparison](https://pdfsolutiobtools.com/compare/ilovepdf-alternative/) | Tool-specific differences, retained files and direct links to start each task. |
+| OCR Urdu PDF | [OCR PDF](https://pdfsolutiobtools.com/ocr-pdf/) | A public-domain scan and checked output. Explain sign-in and server processing before file transfer. |
 
-| Missing | Why it matters | What it needs |
-|---|---|---|
-| AI: Chat with PDF, Summarise, Translate PDF | Adobe and iLovePDF push these hard; fast-growing searches | An AI API key (for example Claude). Has a running cost per use, so needs a daily limit. |
-| PDF Forms / Fill & Sign | High-intent search ("fill pdf form online") | A visual form editor (bigger UI job) |
-| Edit PDF (change existing text) | One of the biggest PDF searches | A visual page editor (largest job) |
-| PDF to PDF/A | Needed for courts and government archives | Ghostscript on the server |
-| HEIC to PDF / HEIC to JPG | iPhone users search this a lot | An open-source HEIC decoder library |
-| Languages (Urdu, Hindi, Arabic…) | iLovePDF ranks in 25 languages | Translated pages plus `hreflang` tags |
+## Rollout and measurement
 
-## 3. Technical SEO – done in this update
+1. Deploy using the canonical HTTPS domain in the [search and growth guide](SEO-GROWTH.md). Confirm the live homepage, tool pages, robots and sitemap agree. Verify ownership and submit the sitemap in Search Console.
+2. Inspect the six landing pages above. Record baseline indexed status, nonbranded impressions, clicks and average position by page, country and device. First check for indexing, then compare consecutive 28-day windows with seasonality in mind.
+3. Use existing analytics where enabled to compare tool starts, failures and downloads. Review the largest query and device gaps before adding more comparison pages or formats.
+4. Publish the relevant [guide drafts](PDF-GUIDE-DRAFTS.md) after testing their examples. Link to them from the matching tool and distribute useful sample workflows to relevant educators or document-help communities.
 
-| Check | Before | Now |
-|---|---|---|
-| Social share image (`og:image`) | Missing on all 57 pages | Every tool, blog post and the home page has its own branded 1200×630 image |
-| Titles longer than ~65 characters | 20 pages | 3 blog posts (fine for articles) |
-| Meta descriptions over 160 or under 70 characters | 13 pages | 0 |
-| Meta descriptions promising a paid "Pro" plan | 6 | 0 (they work in both free and paid mode) |
-| Canonical URL, one H1, valid JSON-LD, image alt text | OK | OK |
-| Sitemap | 45 URLs, fixed at build time | 57 URLs, refreshed hourly, hides `/pricing/` in free mode |
-| Production build | – | Passes |
-
-## 4. Before going live (critical)
-
-1. **Choose the real domain** and set it in `lib/site.js` (`url`, `email`, `twitter`). The site still uses the placeholder `https://www.softservices.com`. Every canonical, sitemap and share link uses this value. Wrong value = Google indexes nothing useful.
-2. **Add Google Search Console and Bing Webmaster Tools**, paste the verification codes in Admin → Settings → Search engines, and submit `/sitemap.xml` to both. Bing matters because ChatGPT and Copilot search through Bing.
-3. **Change the admin password** and create the production admin with `npm run make-admin`.
-4. **Install LibreOffice on the server** (the Docker image does this). Without it, Word/Excel/PowerPoint/HTML to PDF do not work.
-
-## 5. Brand name problem
-
-"SoftServices" vs "softservice.org" (a software company) will confuse Google and users, and the plain name is hard to rank for. Options, best first:
-
-1. **Rename to something unique** before launch (only cheap now, before any links exist). A name containing "PDF" helps ranking. Check that the .com is free and that there is no trademark.
-2. Keep the name, but always use "SoftServices PDF" in titles, the logo and social profiles, and register the matching domain and social handles so Google learns which entity is which.
-
-## 6. Keyword clusters (content plan)
-
-Each cluster = one tool page (the hub) + 2–4 blog guides linking to it. Tool pages already exist; the guides are the work.
-
-| Cluster (hub page) | Guides to write | Local angle (Pakistan / India) |
-|---|---|---|
-| Compress PDF | "Compress PDF to 100 KB / 200 KB", "Reduce PDF size for email" | "PDF size for NADRA / FBR / university portal upload" |
-| Merge & Split PDF | "Combine scanned pages into one PDF", "Split a PDF on phone" | "Merge documents for visa application" |
-| PDF to Word / Word to PDF | "Edit a PDF in Word for free", "Convert PDF to Word on mobile" | "CV to PDF for job applications" |
-| OCR PDF | "Copy text from a scanned PDF", "Urdu OCR online" | Urdu / Hindi OCR (very low competition) |
-| Sign & Redact | "Sign a PDF without printing", "Hide CNIC number in a PDF" | CNIC / Aadhaar redaction |
-| Scan to PDF | "Scan documents with your phone without an app" | "Scan documents for online admission forms" |
-| Image tools | "Passport size photo online", "Resize photo to 50 KB for forms" | Government form photo sizes (very high search volume) |
-| Compare PDF | "Compare two contract versions" | – |
-
-Rules for every guide: one clear question in the title, the answer in the first two sentences, step-by-step list, a link to the tool, FAQ at the end. This format is what Google AI Overviews and ChatGPT quote.
-
-## 7. Backlinks & authority (after launch)
-
-Backlinks cannot be audited yet because the site is not live. Plan for the first 3 months:
-
-1. **Directories for free tools:** Product Hunt launch, AlternativeTo (list as an alternative to iLovePDF and Smallpdf), SaaSHub, G2/Capterra free listings.
-2. **"Best free PDF tools" articles:** email the authors of top-10 lists and ask to be included. Lead with "files never leave your browser". These lists are the top source for AI-assistant answers.
-3. **Pakistan/India education and job sites:** offer a short guide ("how to compress documents for admission portals") to university, scholarship and job-board blogs.
-4. **Reddit and Quora:** answer real questions ("how do I compress a PDF to 100 KB") with a helpful answer and a link, not spam.
-5. **NextTech Sol site:** add SoftServices to the portfolio with a link.
-
-Target: 5–10 good links per month. Do not buy links.
-
-## 8. Local SEO
-
-Not applicable. SoftServices is an online tool used worldwide, with no shop or office customers visit. A Google Business Profile or `LocalBusiness` schema would be wrong and could get a listing suspended. If NextTech Sol has an office, local SEO belongs on the **NextTech Sol** website instead.
-
-## 9. What this report could not measure
-
-- Real search volumes and keyword difficulty (needs a tool such as Ahrefs, Semrush or DataForSEO).
-- Competitor backlink profiles and our rankings (the site is not live yet).
-- Core Web Vitals on real devices (measure with PageSpeed Insights after launch).
+Google ranking and indexing are separate outcomes. A sitemap helps discovery, while relevance and many other signals determine which pages appear. [Google Search documentation](https://developers.google.com/search/docs/fundamentals/how-search-works)

@@ -13,7 +13,8 @@ const PROVIDER = { stripe: 'Card', paypal: 'PayPal', manual: 'Manual', admin: 'A
 export default async function AdminUsers({ searchParams }) {
   const { user: me } = await requireAdmin();
   const q = String(searchParams?.q || '').trim().slice(0, 100);
-  const filter = FILTERS[searchParams?.filter] ? searchParams.filter : 'all';
+  const filter = Object.hasOwn(FILTERS, searchParams?.filter) ? searchParams.filter : 'all';
+  const adminOnly = filter === 'admin';
   const page = Math.max(1, Number(searchParams?.page) || 1);
   const { total, items: users } = await api(`/admin/users?${new URLSearchParams({ q, filter, page: String(page), pageSize: String(PER_PAGE) })}`);
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
@@ -22,14 +23,14 @@ export default async function AdminUsers({ searchParams }) {
 
   return (
     <>
-      <PageTitle eyebrow="Customers" sub="Everyone with an account. Open a row to edit details, reset the password, give or remove Pro, change the role, suspend or delete the account.">
-        Users
+      <PageTitle eyebrow={adminOnly ? "System" : "Customers"} sub={adminOnly ? "Add administrators or manage existing admin access. To promote an existing user, find them under All users and select Make admin." : "Open a row to edit account details, reset passwords, manage Pro, change the role or suspend the account."}>
+        {adminOnly ? 'Admin Management' : 'Users'}
       </PageTitle>
       <Flash searchParams={searchParams} />
 
       <details className={`${panel} group mb-6`}>
         <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3.5 text-sm font-semibold text-slate-900 dark:text-white">
-          <UserPlus className="h-4 w-4 text-brand-600 dark:text-brand-300" /> Add a user
+          <UserPlus className="h-4 w-4 text-brand-600 dark:text-brand-300" /> {adminOnly ? 'Add an admin' : 'Add a user'}
           <ChevronDown className="ml-auto h-4 w-4 text-slate-400 transition group-open:rotate-180" />
         </summary>
         <form action={createUserAction} className="grid gap-4 border-t border-slate-100 px-5 py-5 sm:grid-cols-2 lg:grid-cols-4 dark:border-white/10">
@@ -41,10 +42,10 @@ export default async function AdminUsers({ searchParams }) {
             <input name="name" maxLength={80} className={input} />
           </Field>
           <Field label="Password" hint="8 to 72 characters. Share it with the user privately.">
-            <input name="password" type="text" required minLength={8} maxLength={72} autoComplete="new-password" className={input} />
+            <input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={input} />
           </Field>
           <Field label="Role">
-            <select name="role" defaultValue="user" className={input}>
+            <select name="role" defaultValue={adminOnly ? "admin" : "user"} className={input}>
               <option value="user">User</option>
               <option value="author">Author (writes blog posts)</option>
               <option value="admin">Admin (full access)</option>
@@ -129,7 +130,7 @@ export default async function AdminUsers({ searchParams }) {
                         <p className="text-sm font-semibold text-slate-900 dark:text-white">Reset password</p>
                         <input type="hidden" name="userId" value={u.id} />
                         <input type="hidden" name="back" value={backUrl} />
-                        <input name="password" type="text" required minLength={8} maxLength={72} autoComplete="new-password" placeholder="New password (8+ characters)" aria-label="New password" className={input} />
+                        <input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" placeholder="New password (8+ characters)" aria-label="New password" className={input} />
                         <ConfirmButton confirm={`Set a new password for ${u.email}? Their old password stops working.`} className={smallBtn}>
                           Set password
                         </ConfirmButton>
@@ -229,7 +230,7 @@ export default async function AdminUsers({ searchParams }) {
           </ul>
         </div>
       ) : (
-        <EmptyState title="No users found">{q ? `Nobody matches “${q}”.` : 'Try another filter.'}</EmptyState>
+        <EmptyState title={adminOnly ? "No administrators found" : "No users found"}>{q ? `Nobody matches “${q}”.` : 'Try another filter.'}</EmptyState>
       )}
 
       <div className="mt-4 flex items-center justify-between text-sm text-slate-500">

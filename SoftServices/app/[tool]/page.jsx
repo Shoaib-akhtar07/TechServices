@@ -9,6 +9,7 @@ import ProBadge from '@/components/ProBadge';
 import EditorLoader from '@/components/editors/EditorLoader';
 import { COMMON_FAQS, PRO_FAQS, getCategory } from '@/lib/tools';
 import { SITE, CONTENT_UPDATED } from '@/lib/site';
+import { getComparison } from '@/lib/comparisons';
 import { findTool, getSite, listRelatedTools, listTools } from '@/lib/server/content';
 import { FormatComparison, RelatedConversions, ConversionMatrix } from '@/components/ConversionInfo';
 
@@ -38,6 +39,8 @@ export default async function ToolPage({ params }) {
   // Hidden in Admin → Tools: 404.
   const tool = await findTool(params.tool);
   if (!tool) notFound();
+  const comparison = getComparison('ilovepdf-alternative');
+  const hasComparison = comparison.workflows.some((workflow) => workflow.slug === tool.slug);
   const [{ freeMode }, related, visibleTools] = await Promise.all([getSite(), listRelatedTools(tool.slug), listTools()]);
   const visible = new Set(visibleTools.map((t) => t.slug));
   const featured = new Set(visibleTools.filter((t) => !t.variant).map((t) => t.slug));
@@ -201,6 +204,15 @@ export default async function ToolPage({ params }) {
 
         {tool.from && tool.to && <RelatedConversions from={tool.from} to={tool.to} visible={featured} />}
       </article>
+
+      {hasComparison && (
+        <p className="mx-auto mt-12 max-w-4xl px-4 text-sm text-slate-600 dark:text-slate-400">
+          <Link href={`/compare/${comparison.slug}/`} className="font-medium text-brand-700 hover:underline dark:text-brand-300">
+            Compare PdfSolution and iLovePDF
+          </Link>
+          {' for file handling and free-plan limits.'}
+        </p>
+      )}
 
       {related.some((t) => !t.variant) && <section className="mx-auto mt-20 max-w-6xl px-4">
         <h2 className="mb-6 text-3xl font-semibold">Related tools</h2>

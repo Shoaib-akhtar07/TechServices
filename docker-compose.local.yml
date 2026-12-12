@@ -5,3 +5,6 @@ services:
       - "${WEB_PORT:-3080}:3000"
     environment:
       - NEXTAUTH_URL=http://localhost:${WEB_PORT:-3080}
+  api:
+    environment:
+      - App__FrontendUrl=http://localhost:${WEB_PORT:-3080}

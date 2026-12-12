@@ -6,24 +6,29 @@ export const COMPARISONS = [
   {
     slug: 'ilovepdf-alternative',
     competitor: 'iLovePDF',
-    checked: '2026-11-11',
+    checked: '2026-12-12',
     title: 'iLovePDF Alternative: Free PDF Tools With No Uploads',
     description:
-      'Comparing PdfSolution and iLovePDF: where your files are processed, free-plan limits, price and apps. A private, free iLovePDF alternative that works in your browser.',
+      'Compare iLovePDF and PdfSolution for merging, splitting and compressing PDFs. See file handling, free-plan limits and which tasks work without uploads.',
     intro:
       'iLovePDF is one of the best-known online PDF suites. PdfSolution does the everyday jobs — merge, split, compress, convert, sign and image conversion — inside your browser instead of on a server, with no per-task file limits for those tools.',
     rows: [
-      ['Price of the core tools', 'Free', 'Basic plan free; Premium US$7 per month, or US$4 per month billed yearly (US$48)'],
-      ['Where your files go', 'Standard tools run in your browser: files never leave your device', 'Uploaded to iLovePDF servers; kept for up to 2 hours'],
-      ['Free-plan file limits', 'No per-task limits set by the site for browser tools', 'Per task on Basic, e.g. 1 file for Split and OCR, 2 for Compress, 25 for Merge (up to 100 MB)'],
+      ['Price of the core tools', 'Free', 'Free Basic plan with processing limits, plus paid Premium and Business plans'],
+      ['Where your files go', 'Standard tools run in your browser: files never leave your device', 'The web tools upload files. iLovePDF?s FAQ says files are retained for up to two hours.'],
+      ['Free-plan file limits', 'Browser tools have no site-imposed file count cap. Large jobs depend on device memory.', 'Basic allows 25 files for Merge, two for Compress and one for Split per task'],
       ['OCR (scanned PDFs)', 'Yes, as a server tool for signed-in users', 'Basic OCR on the free plan; advanced OCR on Premium'],
       ['Desktop app', 'No — works in any modern browser', 'Yes, Windows and Mac'],
       ['Mobile app', 'No — works in mobile browsers', 'Yes, iOS and Android'],
     ],
+    workflows: [
+      { slug: 'merge-pdf', label: 'Merge PDF without uploads', text: 'Add the files, put them in the required order and open the result to check the first and last pages. Large batches may need more browser memory.' },
+      { slug: 'compress-pdf', label: 'Compress a PDF in your browser', text: 'Start with a lighter setting for a text-heavy PDF. For a scan, compare the output size and zoom in on small text before submitting it.' },
+      { slug: 'split-pdf', label: 'Split a PDF by page range', text: 'Use page positions from the viewer when a document has cover pages or its own printed numbering. Review the new files before sharing them.' },
+    ],
     theirStrengths: [
       'Desktop apps for Windows and Mac and mobile apps for iOS and Android.',
       'Team plans (Business) and a choice of processing regions on paid plans.',
-      'Advanced OCR, including OCR versions of PDF to Word, PowerPoint and Excel, on Premium.',
+      'Premium workflows can chain tools for repeated tasks. Its catalog also includes PDF forms and PDF/A conversion.',
     ],
     ourStrengths: [
       'Files for the standard tools are processed on your own device, so confidential documents are never uploaded.',

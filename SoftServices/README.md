@@ -49,7 +49,7 @@ Payment setup (Stripe, PayPal, manual) and all endpoints are described in `../So
 
 Run both services (see each Dockerfile). The website needs `API_URL` (e.g. `http://api:8080` on a private
 network), `NEXTAUTH_URL` (the public HTTPS origin in production) and `NEXTAUTH_SECRET`. Docker Compose
-defaults `NEXTAUTH_URL` to `SITE_URL` (or `https://pdfsolutbtools.com`); set `NEXTAUTH_URL` explicitly if
+defaults `NEXTAUTH_URL` to `SITE_URL` (or `https://pdfsolutiobtools.com`); set `NEXTAUTH_URL` explicitly if
 the production domain differs. The local Compose override uses `http://localhost:3080`. The API does not
 need to be public — payment webhooks reach it through the website. Word/Excel/PowerPoint → PDF needs
 LibreOffice, which the website `Dockerfile` installs.

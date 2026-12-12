@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Users, Banknote, Wrench, Newspaper, Settings, ExternalLink, LogOut } from 'lucide-react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { LayoutDashboard, Users, Banknote, Wrench, Newspaper, Settings, ShieldCheck, ExternalLink, LogOut } from 'lucide-react';
 import { signOutToHome } from '@/lib/client/auth';
 
 const GROUPS = [
@@ -20,7 +20,7 @@ const GROUPS = [
       { href: '/admin/tools/', label: 'Tools', icon: Wrench },
     ],
   },
-  { label: 'System', items: [{ href: '/admin/settings/', label: 'Settings', icon: Settings }] },
+  { label: 'System', items: [{ href: '/admin/users/?filter=admin', label: 'Admin Management', icon: ShieldCheck }, { href: '/admin/settings/', label: 'Settings', icon: Settings }] },
 ];
 
 const initials = (s = '') => s.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
@@ -28,7 +28,13 @@ const initials = (s = '') => s.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).ma
 /** Sidebar of the admin panel. `pending` = manual payments waiting for review. */
 export default function AdminNav({ user, pending = 0 }) {
   const pathname = usePathname() || '';
-  const active = (item) => (item.exact ? pathname === item.href || pathname === item.href.slice(0, -1) : pathname.startsWith(item.href));
+  const adminFilter = useSearchParams().get('filter') === 'admin';
+  const active = (item) => {
+    if (pathname === '/admin/users' || pathname === '/admin/users/') {
+      return item.href === (adminFilter ? '/admin/users/?filter=admin' : '/admin/users/');
+    }
+    return item.exact ? pathname === item.href || pathname === item.href.slice(0, -1) : pathname.startsWith(item.href);
+  };
 
   return (
     <div className="flex h-full flex-col">

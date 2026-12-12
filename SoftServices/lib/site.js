@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'PdfSolution',
   // Set NEXT_PUBLIC_SITE_URL to the live domain (e.g. https://www.example.com) in production.
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://pdfsolutbtools.com').replace(/\/+$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://pdfsolutiobtools.com').replace(/\/+$/, ''),
   tagline: 'Free online PDF tools — fast, private, no sign-up',
   description:
     'Merge, split, compress and sign PDFs in your browser. Access Office conversions, OCR and PDF password tools with an account.',

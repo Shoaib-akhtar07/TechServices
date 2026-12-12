@@ -12,13 +12,13 @@ services:
       args:
         # Public domain for canonical URLs, sitemap, robots.txt and llms.txt (baked in at build time).
         # Override SITE_URL when building for a different public origin.
-        - NEXT_PUBLIC_SITE_URL=${SITE_URL:-https://pdfsolutbtools.com}
+        - NEXT_PUBLIC_SITE_URL=${SITE_URL:-https://pdfsolutiobtools.com}
         - NEXT_PUBLIC_GA_MEASUREMENT_ID=${NEXT_PUBLIC_GA_MEASUREMENT_ID:-}
     restart: unless-stopped
     environment:
       # Coolify: route the public domain to port 3000 of this container.
       - SERVICE_URL_WEB_3000
-      - NEXTAUTH_URL=${NEXTAUTH_URL:-${SITE_URL:-https://pdfsolutbtools.com}}
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-${SITE_URL:-https://pdfsolutiobtools.com}}
       - NEXTAUTH_SECRET=${SERVICE_PASSWORD_64_NEXTAUTH:-change-me-local-only-secret-0123456789abcdef}
       - API_URL=http://api:8080
       - HOSTNAME=0.0.0.0
@@ -41,7 +41,7 @@ services:
     restart: unless-stopped
     environment:
       - Auth__Secret=${SERVICE_PASSWORD_64_APIAUTH:-change-me-local-only-secret-0123456789abcdef}
-      - App__FrontendUrl=${SERVICE_URL_WEB:-http://localhost:3080}
+      - App__FrontendUrl=${SITE_URL:-https://pdfsolutiobtools.com}
       - App__SiteName=PdfSolution
       - ConnectionStrings__Default=Data Source=/data/softservices.db
       # First admin account (created on start if missing). Set both in Coolify; password ≥ 12 characters.
