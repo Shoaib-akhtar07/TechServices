@@ -3,6 +3,7 @@ import { SITE } from '@/lib/site';
 import { CATEGORIES, COMMON_FAQS } from '@/lib/tools';
 import { FORMATS } from '@/lib/image-formats';
 import { COMPARISONS } from '@/lib/comparisons';
+import { TOOL_EXAMPLES } from '@/lib/tool-examples';
 import { getSite, listPosts, listTools } from './content';
 
 // /llms.txt (a short map) and /llms-full.txt (every tool's how-to in Markdown) for AI assistants.
@@ -13,6 +14,8 @@ const one = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 export async function buildLlms({ full = false } = {}) {
   const [{ freeMode, email }, allTools, posts] = await Promise.all([getSite(), listTools(), listPosts()]);
   const tools = allTools.filter((tool) => !tool.variant);
+  const visible = new Set(tools.map(({ slug }) => slug));
+  const examples = Object.entries(TOOL_EXAMPLES).filter(([slug]) => visible.has(slug));
   const out = [];
   out.push(`# ${SITE.name}`);
   out.push(
@@ -35,6 +38,12 @@ export async function buildLlms({ full = false } = {}) {
     ].join('\n'),
   );
 
+  if (examples.length) {
+    out.push("## Worked examples\n\n" + examples.map(([slug, example]) =>
+      `- [${example.title}](${SITE.url}/${slug}/#worked-example): ${example.answer}`,
+    ).join("\n"));
+  }
+
   for (const c of CATEGORIES) {
     const list = tools.filter((t) => t.category === c.id);
     if (!list.length) continue;
@@ -56,6 +65,7 @@ export async function buildLlms({ full = false } = {}) {
   if (full) {
     out.push('---\n\n# Tool reference');
     for (const t of tools) {
+      const example = TOOL_EXAMPLES[t.slug];
       const faqs = [...(t.faqs || []), ...(t.premium ? [] : COMMON_FAQS)];
       out.push(
         [
@@ -74,6 +84,12 @@ export async function buildLlms({ full = false } = {}) {
           '',
           'Steps:',
           ...t.steps.map((s, i) => `${i + 1}. ${one(s)}`),
+          ...(example ? [
+            "",
+            `Worked example: ${example.title}`,
+            example.answer,
+            ...example.steps.map((step, i) => `${i + 1}. ${step}`),
+          ] : []),
           ...(faqs.length ? ['', 'FAQ:', ...faqs.map((f) => `- **${one(f.q)}** ${one(f.a)}`)] : []),
         ].join('\n'),
       );

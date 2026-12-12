@@ -1,6 +1,7 @@
 import { CONTENT_UPDATED, SITE } from '@/lib/site';
 import { getSite, listPosts, listTools } from '@/lib/server/content';
 import { COMPARISONS } from '@/lib/comparisons';
+import { EXAMPLES_UPDATED, TOOL_EXAMPLES } from '@/lib/tool-examples';
 
 // Read current public settings and published posts at request time.
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,7 @@ export default async function sitemap() {
   return [
     page('/'),
     page('/tools/'),
-    ...tools.filter((t) => !t.variant).map((t) => page(`/${t.slug}/`, t.answer ? CONTENT_UPDATED : undefined)),
+    ...tools.filter((t) => !t.variant).map((t) => page(`/${t.slug}/`, TOOL_EXAMPLES[t.slug] ? EXAMPLES_UPDATED : t.answer ? CONTENT_UPDATED : undefined)),
     ...(freeMode ? [] : [page('/pricing/')]),
     page('/blog/'),
     ...posts.map((p) => page(`/blog/${p.slug}/`, p.updatedAt || p.date)),

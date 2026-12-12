@@ -10,6 +10,7 @@ import EditorLoader from '@/components/editors/EditorLoader';
 import { COMMON_FAQS, PRO_FAQS, getCategory } from '@/lib/tools';
 import { SITE, CONTENT_UPDATED } from '@/lib/site';
 import { getComparison } from '@/lib/comparisons';
+import { EXAMPLES_UPDATED, TOOL_EXAMPLES } from '@/lib/tool-examples';
 import { findTool, getSite, listRelatedTools, listTools } from '@/lib/server/content';
 import { FormatComparison, RelatedConversions, ConversionMatrix } from '@/components/ConversionInfo';
 
@@ -46,6 +47,9 @@ export default async function ToolPage({ params }) {
   const featured = new Set(visibleTools.filter((t) => !t.variant).map((t) => t.slug));
   const cat = getCategory(tool.category);
   const premium = !!tool.premium;
+  const example = TOOL_EXAMPLES[tool.slug];
+  const exampleLinks = example?.related.filter(([slug]) => featured.has(slug));
+  const reviewed = example ? EXAMPLES_UPDATED : CONTENT_UPDATED;
   // In free mode the subscription / cancel questions do not apply.
   const proFaqs = freeMode ? [{ q: 'Is it free?', a: `Yes. Create a free ${SITE.name} account and use it as much as you like.` }, PRO_FAQS[1]] : PRO_FAQS;
   const faqs = [...tool.faqs, ...(premium ? proFaqs : COMMON_FAQS)];
@@ -86,7 +90,7 @@ export default async function ToolPage({ params }) {
               ...((!premium || freeMode) && { offers: { '@type': 'Offer', price: '0' } }),
               publisher: { '@id': `${SITE.url}/#org` },
               isAccessibleForFree: !premium || freeMode,
-              dateModified: CONTENT_UPDATED,
+              dateModified: reviewed,
               inLanguage: 'en',
             },
             {
@@ -147,6 +151,23 @@ export default async function ToolPage({ params }) {
             </li>
           ))}
         </ol>
+
+        {example && (
+          <section id="worked-example" className="mt-14 rounded-2xl card p-5 sm:p-7">
+            <h2 className="text-2xl font-semibold">{example.title}</h2>
+            <p className="mt-3 text-slate-700 dark:text-slate-300">{example.answer}</p>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 text-slate-700 dark:text-slate-300">
+              {example.steps.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+            {exampleLinks.length > 0 && (
+              <ul className="mt-5 space-y-2">
+                {exampleLinks.map(([slug, label]) => (
+                  <li key={slug}><Link href={`/${slug}/`} className="font-semibold text-brand-700 hover:underline dark:text-brand-300">{label}</Link></li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
         <div className="mt-12 grid gap-4 sm:grid-cols-3">
           {perks.map(([t, d]) => (
