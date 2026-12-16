@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import GuideAd from '@/components/GuideAd';
 import { notFound } from 'next/navigation';
 import { findPost, findTool, listPosts } from '@/lib/server/content';
 import { SITE } from '@/lib/site';
@@ -97,6 +98,7 @@ export default async function Post({ params }) {
           </ul>
         </section>
       )}
+      <GuideAd key={post.slug} />
     </article>
   );
 }

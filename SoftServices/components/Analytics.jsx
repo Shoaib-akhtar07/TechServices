@@ -48,8 +48,9 @@ export default function Analytics() {
     }
     if (pathname === lastPage.current) return;
     const previousPage = lastPage.current;
-    lastPage.current = pathname;
+    lastPage.current = '';
     if (!pathname || /^\/(?:admin|account|search|api|login|signup|uploads|pricing\/manual)(?:\/|$)/.test(pathname)) return;
+    lastPage.current = pathname;
     let referrer = previousPage ? `${location.origin}${previousPage}` : '';
     if (!previousPage && document.referrer) referrer = new URL(document.referrer).origin;
     window.gtag('event', 'page_view', {
@@ -76,7 +77,7 @@ export default function Analytics() {
           setAllowed(next);
         }}
       >
-        Share usage analytics with Google
+        {allowed ? 'Stop sharing usage analytics with Google' : 'Share usage analytics with Google'}
       </button>
       {allowed && <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="lazyOnload" />}
     </div>

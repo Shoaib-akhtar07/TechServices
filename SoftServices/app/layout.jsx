@@ -1,4 +1,5 @@
 import './globals.css';
+import { publisher } from '@/lib/ads';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HomeButton from '@/components/HomeButton';
@@ -18,6 +19,7 @@ export async function generateMetadata() {
   const site = await getSite();
   return {
   metadataBase: new URL(SITE.url),
+  ...(publisher && { other: { 'google-adsense-account': publisher } }),
   title: {
     default: `Free Online PDF Tools – Merge, Compress & Convert | ${SITE.name}`,
     template: `%s | ${SITE.name}`,

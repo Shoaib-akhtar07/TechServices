@@ -468,8 +468,8 @@ export const TOOLS = [
     short: 'Reduce PDF file size while keeping good quality.',
     title: 'Compress PDF Online Free – Reduce PDF File Size',
     description:
-      'Compress PDF files online for free. Shrink PDF size for email, upload portals and WhatsApp with three compression levels. Private — nothing is uploaded.',
-    keywords: ['compress pdf', 'reduce pdf size', 'pdf compressor', 'shrink pdf', 'compress pdf to 100kb', 'make pdf smaller'],
+      'Compress PDFs in your browser and check each result against a 100 KB, 200 KB, 500 KB or 1 MB upload limit. No file upload or sign-up required.',
+    keywords: ['compress pdf', 'reduce pdf size', 'pdf compressor', 'shrink pdf', 'compress pdf to 100kb', 'compress pdf to 200kb', 'compress pdf to 500kb', 'reduce pdf to 1mb', 'make pdf smaller'],
     accept: PDF,
     multiple: true,
     cta: 'Compress PDF',
@@ -485,6 +485,7 @@ export const TOOLS = [
     ],
     steps: ['Choose the PDF files to compress.', 'Select a compression level.', 'Click “Compress PDF” and download the smaller files.'],
     faqs: [
+      { q: 'How can I check whether a PDF is under 500 KB?', a: 'Choose 500 KB in the upload limit menu. A file of 499,999 bytes is under the limit. A file of 500,000 bytes is exactly at it. Check each result before downloading. Compression cannot guarantee a particular size.' },
       { q: 'What is the difference between the levels?', a: '“Light” rewrites the file structure without touching content, so text stays selectable. “Recommended” and “Extreme” re-encode each page as an optimized image, which gives much bigger savings on scanned or image-heavy PDFs, but text is no longer selectable.' },
       { q: 'What if the file does not get smaller?', a: 'If the compressed version would be larger than the original, PdfSolution keeps your original file so you never end up with a bigger PDF.' },
     ],

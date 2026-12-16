@@ -21,6 +21,8 @@ export default function Privacy() {
         { p: 'When available, Stripe and PayPal handle payment details on their checkout pages. We keep account and transaction records to manage subscriptions. For manual payments, we also receive the payment details you submit for review.' },
         { h2: 'Cookies and local storage' },
         { p: 'We use a session cookie to keep you logged in and local storage to remember your theme and analytics preference.' },
+        { h2: 'Advertising on guides' },
+        { p: 'When advertising is enabled and you consent, Google AdSense may use cookies, your IP address and page information to serve and measure ads on guides. Advertising consent is separate from analytics.' },
         { h2: 'Optional analytics' },
         { p: 'If you enable analytics in the footer, Google Analytics receives page views and tool activity, including which tool you used and whether a job succeeded. The app omits filenames, document contents and processing error messages from these events. Google Analytics can use cookies to measure visits. Use the same footer control to stop future collection in this browser.' },
         { h2: 'Deleting your data' },

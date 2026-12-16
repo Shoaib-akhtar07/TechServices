@@ -47,10 +47,10 @@ export async function buildLlms({ full = false } = {}) {
   for (const c of CATEGORIES) {
     const list = tools.filter((t) => t.category === c.id);
     if (!list.length) continue;
-    out.push(`## ${c.name}\n\n` + list.map((t) => `- [${one(t.name)}](${SITE.url}/${t.slug}/): ${one(t.short)}`).join('\n'));
+    out.push(`## ${c.name}\n\n` + list.map((t) => `- [${one(t.name)}](${SITE.url}/${t.slug}/): ${one(t.answer || t.short)}`).join('\n'));
   }
 
-  if (posts.length) out.push(`## Guides\n\n` + posts.map((p) => `- [${one(p.title)}](${SITE.url}/blog/${p.slug}/): ${one(p.description)}`).join('\n'));
+  if (posts.length) out.push(`## Guides\n\n` + posts.map((p) => `- [${one(p.title)}](${SITE.url}/blog/${p.slug}/): ${one(p.description)}${p.tool && visible.has(p.tool) ? " [Open tool](" + SITE.url + "/" + p.tool + "/)" : ""}`).join('\n'));
 
   out.push(
     `## Optional\n\n` +

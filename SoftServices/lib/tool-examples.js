@@ -22,7 +22,7 @@ export const TOOL_EXAMPLES = {
   },
   "compress-pdf": {
     "title": "Compress a PDF under 200 KB for an upload form",
-    "answer": "Try Light if the PDF needs selectable text, or Recommended for a photo-heavy scan. Download the result and check its size. Whether a file fits under 200 KB depends on its pages and images.",
+    "answer": "Try Light if the PDF needs selectable text, or Recommended for a photo-heavy scan. Choose the 200 KB upload limit to check each result before downloading. Whether a file fits under 200 KB depends on its pages and images.",
     "steps": [
       "Keep the original. If a scan is still above 200 KB, try Extreme from that original and check the size again.",
       "Zoom in on small print, dates and barcodes in the downloaded PDF. Recommended and Extreme turn pages into images, so text may no longer be selectable.",

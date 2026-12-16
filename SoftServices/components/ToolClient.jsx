@@ -1,4 +1,5 @@
 'use client';
+import { limits, sizeCheck } from '@/lib/size-check.mjs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { UploadCloud, ArrowUp, ArrowDown, X, Download, Loader2, ShieldCheck, RotateCcw, FileText, Plus } from 'lucide-react';
@@ -35,6 +36,18 @@ export default function ToolClient({ slug }) {
   const isPdf = tool.accept.includes('pdf');
   const { data: session, status: authStatus } = useSession();
   const premium = !!tool.premium;
+  const [limit, setLimit] = useState(0);
+  const limitPicker = slug === 'compress-pdf' && (
+    <label className="block text-sm font-medium">
+      Check each PDF against an upload limit
+      <select className="mt-2 block w-full rounded-xl border p-3 dark:bg-slate-900"
+        value={limit} onChange={e => setLimit(Number(e.target.value))}>
+        <option value={0}>No size check</option>
+        {limits.map(kb => <option key={kb} value={kb}>{kb >= 1000 ? kb / 1000 + ' MB' : kb + ' KB'}</option>)}
+      </select>
+      <span className="mt-1 block text-xs font-normal">1 KB = 1,000 bytes. This checks the size without changing compression quality.</span>
+    </label>
+  );
   const [files, setFiles] = useState([]);
   const [opts, setOpts] = useState(() => defaults(tool));
   const [status, setStatus] = useState('idle'); // idle | working | done
@@ -171,6 +184,7 @@ export default function ToolClient({ slug }) {
 
   const reset = () => {
     files.forEach((f) => f.thumb?.startsWith('blob:') && URL.revokeObjectURL(f.thumb));
+    setLimit(0);
     setFiles([]);
     setResults([]);
     setStatus('idle');
@@ -185,6 +199,18 @@ export default function ToolClient({ slug }) {
         <p className="mt-2 text-center text-slate-600 dark:text-slate-400">
           {premium ? 'Processed on the server. Your download is ready.' : 'Processed locally on your device.'}
         </p>
+        {limitPicker && <div className="mx-auto mt-6 max-w-lg space-y-3">
+          {limitPicker}
+          {limit > 0 && <p role="status">
+            {results.filter(r => r.blob.size < limit * 1000).length} of {results.length} PDFs strictly below the limit.
+            {results.some(r => r.blob.size >= limit * 1000) && (opts.level === 'high'
+              ? ' If the form allows it, extract only the required pages.'
+              : ' Try stronger compression if image-only pages are acceptable.')}
+          </p>}
+          <button className="btn-secondary" onClick={() => { setResults([]); setStatus('idle'); }}>
+            Change settings and retry from originals
+          </button>
+        </div>}
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           {results.length > 1 ? (
             <button onClick={downloadZip} className="btn-primary">
@@ -205,6 +231,7 @@ export default function ToolClient({ slug }) {
               <FileText className="h-5 w-5 shrink-0 text-slate-400" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{r.name}</p>
+                {limit > 0 && <p className="text-sm font-semibold">{sizeCheck(r.blob.size, limit)}</p>}
                 <p className="text-xs text-slate-500">{r.info || formatBytes(r.blob.size)}</p>
               </div>
               <button onClick={() => download(r)} className="rounded-lg p-2 text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-500/10" aria-label={`Download ${r.name}`}>
@@ -283,6 +310,7 @@ export default function ToolClient({ slug }) {
               <p className="mt-2 truncate text-xs font-medium" title={f.file.name}>{f.file.name}</p>
               <p className="text-xs text-slate-500">
                 {formatBytes(f.file.size)}
+                {limit > 0 && <span className="block">{sizeCheck(f.file.size, limit)}</span>}
                 {f.pages ? ` · ${f.pages} page${f.pages > 1 ? 's' : ''}` : ''}
               </p>
               <div className="absolute right-2 top-2 flex gap-1">
@@ -302,6 +330,8 @@ export default function ToolClient({ slug }) {
       <aside className="flex flex-col rounded-3xl card p-6">
         <h2 className="mb-4 text-2xl font-semibold">{tool.name} options</h2>
         <div className="flex-1 space-y-5">
+          {limitPicker}
+          {slug === 'compress-pdf' && opts.level !== 'low' && <p className="text-sm">Pages become images. Choose Light to keep searchable text and links.</p>}
           {tool.options.filter((o) => visible(o, opts)).map((o) => (
             <Option key={o.id} opt={o} value={opts[o.id]} onChange={(v) => set(o.id, v)} />
           ))}

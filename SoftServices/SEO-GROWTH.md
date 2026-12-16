@@ -88,3 +88,11 @@ Record weekly impressions, clicks, CTR, newly indexed pages and sitemap errors b
 - Live DNS, ownership verification, indexing, Analytics ingestion, field Web Vitals, screen-reader behavior, and the remaining tool outputs require separate verification. The initial articles are editorial drafts and the outreach templates are ready for individual customization.
 
 The browser PDF loader disables PDF.js evaluation, matching the server loader. Server conversions enforce the total file payload limit after multipart parsing and retry Office temporary-directory cleanup. The hosting proxy still needs its own request-size limit before Next.js reads a large multipart body.
+
+## Traffic and advertising rollout
+
+In Coolify, set NEXT_PUBLIC_GA_MEASUREMENT_ID to the GA4 web stream ID and NEXT_PUBLIC_ADSENSE_CLIENT to the site's ca-pub- ID. Rebuild web. Check the homepage google-adsense-account tag and compare /ads.txt to the exact Direct record in AdSense. Blank or invalid IDs intentionally produce no seller record. See https://support.google.com/adsense/answer/12171612.
+
+Leave Auto ads off. Keep NEXT_PUBLIC_ADSENSE_BLOG_SLOT blank until site approval and consent integration. Use a responsive display unit. Connect the consent platform to set window.pdfSolutionAdsConsent to true only after advertising permission and dispatch window.dispatchEvent(new Event('pdfsolution:ads-consent')) on changes. On withdrawal set it false, dispatch and reload to clear the loaded script. Use a Google-certified CMP where required (https://support.google.com/adsense/answer/13554116). Rebuild with the 10-digit slot ID. Test a fresh article visit before and after consent. Check that no ad unit appears in tools or account pages. The script can persist across client-side navigation after consent.
+
+Verify the domain in Search Console using DNS or the admin verification field. Submit /sitemap.xml. Inspect the homepage, /merge-pdf/ and one published guide. Compare the latest 28 complete days to the previous 28 by page and query. Check indexing exclusions and selected canonical before changing content. Impressions with few clicks call for checking query intent, position and snippets. Compare clicks with server landing requests and GA4 organic sessions. GA4 only counts opted-in users. Test with footer consent in Realtime and verify that opting out stops new events.

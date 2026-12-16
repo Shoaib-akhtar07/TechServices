@@ -14,6 +14,8 @@ services:
         # Override SITE_URL when building for a different public origin.
         - NEXT_PUBLIC_SITE_URL=${SITE_URL:-https://pdfsolutiobtools.com}
         - NEXT_PUBLIC_GA_MEASUREMENT_ID=${NEXT_PUBLIC_GA_MEASUREMENT_ID:-}
+        - NEXT_PUBLIC_ADSENSE_CLIENT=${NEXT_PUBLIC_ADSENSE_CLIENT:-}
+        - NEXT_PUBLIC_ADSENSE_BLOG_SLOT=${NEXT_PUBLIC_ADSENSE_BLOG_SLOT:-}
     restart: unless-stopped
     environment:
       # Coolify: route the public domain to port 3000 of this container.
