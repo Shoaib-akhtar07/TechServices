@@ -1,0 +1,122 @@
+[
+  {
+    "title": "How to save pages 2, 5 and 9 of a PDF in one file",
+    "slug": "extract-nonconsecutive-pdf-pages",
+    "description": "Save non-adjacent PDF pages as a single attachment and correct the page offset caused by covers, contents pages and unnumbered inserts.",
+    "body": "Use Extract Pages when you want a single attachment containing selected pages. A range such as 2-9 includes everything in between, so enter the three numbers separately.\n\n## Which page numbers should you use?\n\n[Extract Pages](/extract-pages/) runs in your browser.\n\n1. Open the original in thumbnail view. Count the cover as page 1 even if the report prints no number on it.\n2. Compare the viewer positions with the headings you need. Write down the first few words of each page.\n3. Enter 2,5,9 in the ranges field. Save the result under a new name and check that it contains exactly three pages.\n\n## Why did the wrong chapter appear?\n\nA report with a cover and two contents pages may label its fourth physical page as page 1. In that example, printed pages 2, 5 and 9 correspond to viewer positions 5, 8 and 12. Confirm the offset again after any unnumbered insert.",
+    "tool": "extract-pages",
+    "tags": [
+      "PDF pages",
+      "Extract Pages"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to split a PDF into two-page files without mixing records",
+    "slug": "split-pdf-into-two-page-files",
+    "description": "Split a stack of double-sided records into separate pairs, check the page count and handle exceptions such as a three-page record.",
+    "body": "Choose fixed-size chunks of two pages when every record has a front and a back. A single extra cover sheet will shift every pair, even if the final page count looks correct.\n\n## Check the pattern before splitting\n\n[Split PDF](/split-pdf/) runs in your browser.\n\n1. Look at pages 1, 2, 3 and 4. Each odd page should start a new record and the following page should belong to the same one.\n2. Remove any standalone cover from a working copy. Select the chunk option, enter 2 and run the split.\n3. For 24 pages, expect twelve PDFs. Open the first, middle and last pair, then check every pair before distributing the records.\n\n## What if one record has three pages?\n\nUse custom ranges for the entire set instead. If only the second record is longer, the first three ranges are 1-2,3-5,6-7. A blank rear side can be intentional, so inspect it before deleting anything.",
+    "tool": "split-pdf",
+    "tags": [
+      "PDF pages",
+      "Split PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to reverse a PDF scanned from back to front",
+    "slug": "reverse-scanned-pdf-page-order",
+    "description": "Reverse a backwards scan in one step or preserve the first sheet while reversing only the remaining pages with a custom sequence.",
+    "body": "Reverse the page sequence when the last sheet of a document appears first. Rotating the pages changes their orientation and leaves the reading order untouched.\n\n## Recognize a reversed scan\n\n[Organize PDF](/organize-pdf/) runs in your browser.\n\n1. Check the first four printed page numbers. A sequence of 12, 11, 10, 9 suggests the whole stack went through backwards.\n2. Choose the reverse option on the complete file. Leave manual ordering for cases where only one section is wrong.\n3. Read across two page breaks in the result. The last sentence of one page should continue naturally on the next.\n\n## What if the cover was already first?\n\nFor a five-page file ordered cover, 4, 3, 2, 1, use the manual sequence 1,5,4,3,2. A full reversal would put the cover at the end. Inspect the back cover too if the scan includes one.",
+    "tool": "organize-pdf",
+    "tags": [
+      "PDF pages",
+      "Organize PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to rotate only the sideways pages in a PDF",
+    "slug": "rotate-only-landscape-pages-in-pdf",
+    "description": "Rotate a specific PDF page or range without turning the rest. Group sheets by direction and check the saved orientation in a fresh viewer.",
+    "body": "Use the pages field to rotate specific sheets while keeping upright pages unchanged. A landscape chart that already reads correctly can stay wide.\n\n## Fix one orientation at a time\n\n[Rotate PDF](/rotate-pdf/) runs in your browser.\n\n1. Look for the top edge of the text. If you need to tilt your head in opposite directions on different pages, make two groups.\n2. For example, select 3,7-8 for pages needing the same turn. Choose a quarter turn and save a copy.\n3. Open the copy in a fresh viewer. Check page 2 as an unchanged control and check each corrected chart.\n\n## Why do some sheets still look upside down?\n\nThey may have needed the opposite turn. Start again from the original if you selected the wrong direction. For a mix of sideways and upside-down pages, apply the second group's 180-degree rotation to the corrected copy, leaving the first group out.",
+    "tool": "rotate-pdf",
+    "tags": [
+      "PDF pages",
+      "Rotate PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to combine separate front and back scans in reading order",
+    "slug": "interleave-front-back-scans-pdf",
+    "description": "Pair front and back scans from a single-sided scanner. See two six-page examples for stacks scanned in the same or opposite directions.",
+    "body": "If your scanner captures one side at a time, merge the front stack and back stack first. Then use a custom sequence to pair the sides of each sheet.\n\n## A three-sheet example\n\n[Organize PDF](/organize-pdf/) runs in your browser.\n\n1. Label the sheets A, B and C in your notes. Suppose the merged PDF shows fronts A, B, C followed by backs C, B, A.\n2. The matching physical positions are 1 and 6 for A, 2 and 5 for B, and 3 and 4 for C. Enter 1,6,2,5,3,4.\n3. Compare each front and back using a reference number or the continuation of a paragraph. Keep both source files until all pairs match.\n\n## What if the backs were scanned in forward order?\n\nWith fronts A, B, C followed by backs A, B, C, the correct sequence becomes 1,4,2,5,3,6. Check whether the scanner omitted blank sides before relying on either pattern.",
+    "tool": "organize-pdf",
+    "tags": [
+      "PDF pages",
+      "Organize PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to replace one page in a PDF and keep the original order",
+    "slug": "replace-one-page-in-pdf",
+    "description": "Replace a single incorrect PDF page using two extracted sections and a corrected sheet. Check page counts, bookmarks and links afterward.",
+    "body": "Build the new PDF from the pages before the mistake, the corrected sheet and the pages after it. This works well when someone sends you a replacement page separately.\n\n## Replace page 4 in a ten-page report\n\n[Merge PDF](/merge-pdf/) runs in your browser.\n\n1. Use [Extract Pages](/extract-pages/) twice on the original. Save pages 1-3 as the first section and 5-10 as the last section.\n2. Add those two sections and the one-page correction to the merger. Put the correction between the sections.\n3. The result should have 3 plus 1 plus 6 pages. Inspect the transition from page 3 to 4 and from page 4 to 5.\n\n## What else can change during replacement?\n\nBookmarks, form behavior and internal links may need attention after rebuilding a document. Check the contents links and footer numbers. If the report is still being edited, fixing the source document and exporting it again usually saves work later.",
+    "tool": "merge-pdf",
+    "tags": [
+      "PDF pages",
+      "Merge PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to start PDF page numbering after the cover",
+    "slug": "number-pdf-pages-after-cover",
+    "description": "Keep your cover unnumbered, start at 1 on the next page and handle documents with more than one introductory sheet.",
+    "body": "Enable the option to skip the first page and set the starting number to 1. The cover stays in the PDF and the second physical page receives the first visible number.\n\n## Set up a six-page booklet\n\n[Add Page Numbers](/add-page-numbers/) runs in your browser.\n\n1. Look at the bottom corners of a few pages. Choose a position clear of footnotes, logos and existing numbers.\n2. Select the cover option and choose the number format. Generate a copy and inspect the first two sheets.\n3. For a six-page booklet with one cover, the last visible number should be 5. Check the total too if you chose a format that includes it.\n\n## Can I leave two introductory pages unnumbered?\n\nSeparate the introduction with [Extract Pages](/extract-pages/). Number the body starting at 1 without skipping its first sheet. Then join the introduction and numbered body with [Merge PDF](/merge-pdf/). Check the contents page against the new numbers.",
+    "tool": "add-page-numbers",
+    "tags": [
+      "PDF pages",
+      "Add Page Numbers"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to continue page numbers across separate PDF chapters",
+    "slug": "continue-page-numbering-across-pdf-files",
+    "description": "Calculate starting numbers for separate PDF chapters and use a single total across all files when the document needs continuous numbering.",
+    "body": "Set the next chapter's starting number to the previous chapter's last visible number plus one. This keeps references consistent when chapters need separate downloads.\n\n## Calculate each chapter's start\n\n[Add Page Numbers](/add-page-numbers/) runs in your browser.\n\n1. For chapters containing 12, 8 and 15 numbered pages, write down starts of 1, 13 and 21. The final number should be 35.\n2. Process each chapter separately. Use a simple number format if you want to avoid displaying a separate total for each file.\n3. Open the end of chapter two beside the start of chapter three. Confirm that 20 leads directly to 21.\n\n## What if I need a single total on every page?\n\nJoin the chapters, apply numbering to the complete document and split it back at the chapter boundaries. For this example the ranges are 1-12,13-20,21-35. Do this after final edits so a late insert does not invalidate the numbering.",
+    "tool": "add-page-numbers",
+    "tags": [
+      "PDF pages",
+      "Add Page Numbers"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to remove blank backs from a double-sided scan",
+    "slug": "remove-blank-scanner-backs-pdf",
+    "description": "Remove alternate blank scanner pages after checking for faint notes, skipped backs and intentional blank sheets in a printed booklet.",
+    "body": "Inspect the thumbnails before removing alternate pages. A scanner may already have skipped some blanks, and a faint pencil note or a stamp can disappear in a small preview.\n\n## Check for an alternating pattern\n\n[Remove Pages](/remove-pages/) runs in your browser.\n\n1. Zoom in on the first few apparently blank pages. Check the corners and the area near the binding for annotations.\n2. If an eight-page file has empty backs at positions 2, 4, 6 and 8, enter 2,4,6,8. Leave any page carrying information out of that list.\n3. Compare the remaining four sheets with the original fronts. Save the shorter version separately.\n\n## Why keep a deliberately blank page?\n\nIn a booklet, a blank sheet can make the next chapter begin on a right-hand page. Removing it changes which pages face one another. Use a two-page preview before printing if the layout includes illustrations that span a spread.",
+    "tool": "remove-pages",
+    "tags": [
+      "PDF pages",
+      "Remove Pages"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to split a PDF by chapter using the contents page",
+    "slug": "split-pdf-by-chapter-page-ranges",
+    "description": "Turn a contents page into precise chapter ranges, account for front matter and check for gaps or duplicated pages after splitting.",
+    "body": "Find each chapter's first page in the PDF viewer. Its end is one page before the next chapter starts. This avoids including the next chapter's title twice.\n\n## Turn chapter starts into ranges\n\n[Split PDF](/split-pdf/) runs in your browser.\n\n1. Suppose the contents page lists chapters starting on printed pages 1, 8 and 20. Two introductory sheets put those starts at viewer positions 3, 10 and 22.\n2. For a thirty-page document, enter 3-9,10-21,22-30 in custom range mode. Add 1-2 separately if the introduction needs its own file.\n3. Open the first and last page of each download. Check that no table or illustration has been separated from its caption.\n\n## How do I check for missing pages?\n\nThe three chapters should contain 7, 12 and 9 pages. Together with the two introductory pages, that accounts for all 30. If the counts disagree, check the ranges for overlaps or gaps.",
+    "tool": "split-pdf",
+    "tags": [
+      "PDF pages",
+      "Split PDF"
+    ],
+    "published": true
+  }
+]

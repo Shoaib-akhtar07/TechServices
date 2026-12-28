@@ -1,0 +1,122 @@
+[
+  {
+    "title": "How to resize a photo to exact pixels without stretching it",
+    "slug": "resize-photo-exact-pixels-without-stretching",
+    "description": "Crop a rectangular photo into a square and resize it to exact dimensions. See why preserving proportions can give a smaller height.",
+    "body": "Crop to the requested shape first, then resize to the required pixels. A 1200 by 800 landscape photo and a 600 by 600 profile image have different proportions.\n\n## Make a square profile picture\n\n[Resize Image](/resize-image/) runs in your browser.\n\n1. Use [Crop Image](/crop-image/) with a 1:1 ratio. Choose a crop that keeps the important part of the photo inside the square.\n2. Switch to pixel sizing and enter 600 for both dimensions. Keep proportions enabled because the image is already square.\n3. Check the downloaded dimensions in image properties. Inspect the corners too if the destination displays a circular avatar.\n\n## Why did I get 600 by 400 instead?\n\nThe resize tool fits the entire picture inside the specified box when it preserves proportions. A 1200 by 800 picture scaled to half size becomes 600 by 400. Cropping the long side first makes the square output possible without distortion.",
+    "tool": "resize-image",
+    "tags": [
+      "Images",
+      "Resize Image"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to reduce a JPG below 100 KB for an application form",
+    "slug": "reduce-jpg-under-100kb-application",
+    "description": "Prepare a JPG for a size-limited upload by checking pixels first, adjusting quality and verifying the final format and byte count.",
+    "body": "Check the required pixel dimensions before changing JPEG quality. Reducing an oversized picture to the required dimensions often saves more space than repeatedly compressing a large original.\n\n## Find a usable balance\n\n[Compress Image](/compress-image/) runs in your browser.\n\n1. Suppose a form asks for 600 by 600 pixels. Crop and resize a working copy to that size before testing compression.\n2. Choose JPEG and try a quality setting around 80. Compare the exact file size with the limit. If necessary, try 70 from the same resized source.\n3. Inspect edges, small lettering and facial details at actual size. Keep the clearest copy that meets both requirements.\n\n## What if the smallest JPEG still fails?\n\nConfirm the portal accepts the extension and dimensions. A 90 KB WebP file can fail a JPG-only form. Converting it to a real JPEG changes its encoding, while renaming the extension leaves the original format intact.",
+    "tool": "compress-image",
+    "tags": [
+      "Images",
+      "Compress Image"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to give a transparent PNG a white background in JPG",
+    "slug": "transparent-png-to-jpg-white-background",
+    "description": "Choose the background for a transparent logo before saving as JPEG. Check white lettering, shadows and unwanted edge colors.",
+    "body": "JPEG has no transparency channel. Choose the background color before conversion so translucent edges blend with the surface where the picture will appear.\n\n## Check the outline of a transparent logo\n\n[PNG to JPG](/png-to-jpg/) runs in your browser.\n\n1. Open the PNG on both a dark and a light background. Look for white lettering, a pale drop shadow or a fine border.\n2. Choose a white background for a white document. If a logo contains white text, consider a darker approved background so the letters remain visible.\n3. Convert once from the original PNG. Zoom in around curved edges and look at the logo again at its final display size.\n\n## Why is there still a dark fringe?\n\nSome source images already contain dark pixels along the edge from a previous background. A background setting cannot recover their original colors. Return to the transparent source artwork or clean the edge in an image editor before exporting.",
+    "tool": "png-to-jpg",
+    "tags": [
+      "Images",
+      "PNG to JPG"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to make a multi-size favicon from a logo",
+    "slug": "make-multi-size-favicon-from-logo",
+    "description": "Prepare a square logo for an ICO favicon, review small icon sizes and troubleshoot a browser that still displays an older version.",
+    "body": "Use a square symbol with a simple outline. A wide company wordmark can be legible on a website header and collapse into an indistinct line at browser-tab size.\n\n## Prepare the artwork at small sizes\n\n[Image to ICO](/image-to-ico/) runs in your browser.\n\n1. Choose the emblem or first letter of the logo. Leave a little space around its edges and remove tiny taglines.\n2. Select the favicon size preset and export an ICO file. Keep the original transparent artwork for future revisions.\n3. Inspect the icon at 16 and 32 pixels on light and dark backgrounds. Check whether narrow gaps between shapes are still visible.\n\n## Why does my browser show the previous icon?\n\nCheck which icon address the page actually references. An existing link to an SVG or PNG can still point to the old artwork. Open the new icon URL directly and verify the file before investigating browser caching.",
+    "tool": "image-to-ico",
+    "tags": [
+      "Images",
+      "Image to ICO"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to crop a photo to 16:9 for a video thumbnail",
+    "slug": "crop-photo-to-16-9-thumbnail",
+    "description": "Calculate a 16:9 crop from a 1600 by 1200 photo and protect the subject before preparing a 1280 by 720 thumbnail.",
+    "body": "Select a 16:9 crop before resizing to a target such as 1280 by 720 pixels. The crop determines what stays in the frame, while resizing determines how many pixels the result contains.\n\n## Plan the crop using the original dimensions\n\n[Crop Image](/crop-image/) runs in your browser.\n\n1. Consider a 1600 by 1200 photo. Keeping the full width gives a target height of 900 pixels, so 300 vertical pixels must be removed.\n2. Choose an anchor that protects the subject. A centered crop removes about 150 pixels from each edge at the top and bottom.\n3. Review the crop at phone size. If the subject looks too small, return to the original and try a tighter composition.\n\n## What if the top and bottom both matter?\n\nAdd space to the sides in a design editor or use a different source photo. Stretching a portrait photo to fill a wide thumbnail changes the subject's proportions.",
+    "tool": "crop-image",
+    "tags": [
+      "Images",
+      "Crop Image"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to export one chart from a PDF as a sharp PNG",
+    "slug": "export-one-pdf-chart-high-resolution",
+    "description": "Extract a single chart page, compare 150 and 300 DPI exports and keep axis labels readable in a presentation or report.",
+    "body": "Isolate the chart page before converting it to PNG. For a long report this avoids generating dozens of image files just to use one diagram.\n\n## Choose a resolution for the final use\n\n[PDF to PNG](/pdf-to-png/) runs in your browser.\n\n1. Use [Extract Pages](/extract-pages/) to save the sheet containing the chart. Check its caption and any source note you need to retain.\n2. Try 150 DPI for a screen preview. If small axis labels look rough, compare a 300 DPI export from the PDF.\n3. Crop the resulting PNG to the chart area. Leave enough room for units, legend and source. Check the result at the width used in your slide or report.\n\n## Does doubling DPI double the file size?\n\nDoubling both dimensions produces about four times as many pixels. The saved PNG size depends on the image content. A chart that was already a low-resolution screenshot cannot regain missing detail by rendering at a higher DPI.",
+    "tool": "pdf-to-png",
+    "tags": [
+      "Images",
+      "PDF to PNG"
+    ],
+    "published": true
+  },
+  {
+    "title": "Why PDF to JPG runs out of memory on a phone",
+    "slug": "pdf-to-jpg-phone-memory-errors",
+    "description": "Estimate the memory needed to render a PDF page on a phone and use shorter ranges or lower DPI to complete a large conversion.",
+    "body": "A PDF that downloads quickly can still require a large amount of working memory when it becomes a set of images. Try a shorter page range and a lower output resolution.\n\n## Estimate the cost of a page\n\n[PDF to JPG](/pdf-to-jpg/) runs in your browser.\n\n1. A US Letter page at 300 DPI measures 2550 by 3300 pixels. A four-byte-per-pixel image buffer alone uses about 34 million bytes before JPEG encoding.\n2. Start with one page at 150 DPI. Open the JPG and check the smallest text at the intended viewing size.\n3. Use [Split PDF](/split-pdf/) to process a long report in smaller sections. Download each set and release the previous results before continuing.\n\n## Why did the JPG appear much smaller on disk?\n\nJPEG compresses the saved image. The browser still needs room to render pixels and may hold several temporary copies while processing. File size alone is a poor estimate of peak memory use.",
+    "tool": "pdf-to-jpg",
+    "tags": [
+      "Images",
+      "PDF to JPG"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to combine portrait and landscape photos in one PDF",
+    "slug": "mixed-portrait-landscape-photos-pdf",
+    "description": "Combine wide and tall pictures in one PDF, choose uniform paper or image-sized pages and check printed margins.",
+    "body": "Decide whether the finished PDF should have uniform paper sizes or follow the shape of each photograph. A consistent sheet size is useful for printing, while image-sized pages can suit screen viewing.\n\n## Prepare a mixed photo set\n\n[Image to PDF](/image-to-pdf/) runs in your browser.\n\n1. Open each image before conversion. If a photograph appears sideways, rotate a copy so the subject is upright.\n2. Arrange the pictures in reading order. For a printed appendix, choose a common page size and leave a margin for the printer.\n3. Inspect one wide shot and one tall shot in the output. Check whether small details in the wide shot remain legible when the whole page fits on screen.\n\n## Why is there unused space around a picture?\n\nA fixed page and a photo can have different proportions. The empty area allows the full image to fit. Crop the source only when the edges are expendable, or choose a page size closer to the image shape.",
+    "tool": "image-to-pdf",
+    "tags": [
+      "Images",
+      "Image to PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to combine phone screenshots into a readable PDF",
+    "slug": "combine-phone-screenshots-into-pdf",
+    "description": "Turn PNG screenshots into a step-by-step PDF guide for phone readers. Check image order, small text and searchable labels.",
+    "body": "Use one screenshot per page and keep the screenshots in the order someone would follow the instructions. Text is easier to check when readers can move through a task one screen at a time.\n\n## Create a short support guide\n\n[PNG to PDF](/png-to-pdf/) runs in your browser.\n\n1. Capture the starting screen, the setting being changed and the confirmation. Exclude private notifications, unrelated tabs and account details before sharing.\n2. Add the PNGs to the converter. Compare the first and last thumbnails and move any out-of-sequence step into place.\n3. Open the finished PDF on a phone. Check whether a reader can distinguish the selected option from the alternatives without excessive zooming.\n\n## Will the button labels be searchable?\n\nThe screenshots remain pictures of text. If search is important, add a separate typed index with step names or try OCR on a copy. Review the result carefully because small interface labels can be misread.",
+    "tool": "png-to-pdf",
+    "tags": [
+      "Images",
+      "PNG to PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to watermark product photos without hiding details",
+    "slug": "batch-watermark-product-photos",
+    "description": "Position a readable label across product photos with light and dark backgrounds without covering model numbers or important details.",
+    "body": "Choose a small, readable label and test it on both the lightest and darkest photograph. A watermark that looks subtle against a dark product can disappear on a white background.\n\n## Set up a consistent batch\n\n[Watermark Image](/watermark-image/) runs in your browser.\n\n1. Group photographs by composition. If some items sit in the lower-right corner, keep those pictures separate from images with empty space there.\n2. Enter the label, choose a corner and set the size and opacity. Test one image before processing the rest of its group.\n3. Review the results at thumbnail size. Confirm that the label leaves model numbers, dimensions and texture samples visible.\n\n## Should I add the watermark before resizing?\n\nFinish cropping and resizing first when every photo needs the same final dimensions. A later crop could remove the mark or place it against the product. Keep unmarked originals for catalogs and channels with different image requirements.",
+    "tool": "watermark-image",
+    "tags": [
+      "Images",
+      "Watermark Image"
+    ],
+    "published": true
+  }
+]

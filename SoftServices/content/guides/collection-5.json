@@ -1,0 +1,122 @@
+[
+  {
+    "title": "How to fix an extra blank page after Word to PDF conversion",
+    "slug": "word-to-pdf-extra-blank-page",
+    "description": "Find extra paragraphs, page breaks and section settings that create an unwanted blank sheet in a PDF exported from Word.",
+    "body": "Look at the end of the Word document with formatting marks visible. An empty paragraph after a full-page table or a section break can push an extra sheet into the PDF.\n\n## Locate the source of the blank sheet\n\n[Word to PDF](/word-to-pdf/) uses server processing. Sign in before choosing your file.\n\n1. Open print preview and compare the number of pages with the exported PDF. Check whether the blank sheet appears after a table or before a chapter.\n2. Remove unintended manual page breaks in a copy. For a required paragraph after a table, reduce its spacing so it fits on the same page.\n3. Export the copy again. Check the header, footer and first paragraph on the next section before accepting the change.\n\n## Should I remove the page from the PDF instead?\n\nFor a final file with an accidental empty sheet, [Remove Pages](/remove-pages/) can help. Check whether the book uses odd-page chapter starts first. For a recurring export, fixing the source prevents the blank from returning next time.",
+    "tool": "word-to-pdf",
+    "tags": [
+      "Document preparation",
+      "Word to PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "Why images disappear when a saved HTML page becomes a PDF",
+    "slug": "saved-html-to-pdf-missing-images",
+    "description": "Diagnose broken local image paths and missing dynamic graphics when turning a saved web page into a PDF handout.",
+    "body": "An HTML file can point to pictures stored in a separate folder on your computer. Uploading the HTML alone leaves those local image files behind.\n\n## Check the page before conversion\n\n[HTML to PDF](/html-to-pdf/) uses server processing. Sign in before choosing your file.\n\n1. Open a copy of the saved page in a different folder. If the logo vanishes, the document probably depends on a relative file path.\n2. For your own content, prepare a simple static HTML version with small embedded images. Remove menus and interactive elements that do not belong in a printed document.\n3. Convert the saved HTML file and check the first image, the last image and any caption that crosses a page boundary.\n\n## Why does the PDF look different from my browser?\n\nThe converter uses a document rendering engine and filters active content. A graphic drawn by JavaScript may have no static image in the saved file. Try the browser's print preview on the fully loaded page when layout fidelity is important.",
+    "tool": "html-to-pdf",
+    "tags": [
+      "Document preparation",
+      "HTML to PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to fix unwanted line breaks after PDF to Word conversion",
+    "slug": "pdf-to-word-fix-line-breaks",
+    "description": "Repair broken paragraphs in a converted Word document without joining headings, bullet points, table rows or addresses.",
+    "body": "Show formatting marks before deleting any breaks. A PDF may store visually adjacent lines as separate pieces of text, so a DOCX conversion can produce a new paragraph in the middle of a sentence.\n\n## Repair a sample paragraph\n\n[PDF to Word](/pdf-to-word/) uses server processing. Sign in before choosing your file.\n\n1. Choose two consecutive lines that belong to one sentence. Check whether the first ends in a paragraph mark or a manual line break.\n2. Remove that one break and insert a space if the words need it. Verify that the paragraph now wraps naturally when you narrow the window.\n3. Use the same method on sections with consistent formatting. Leave headings, bullet points and postal addresses separate.\n\n## Why avoid replacing every break at once?\n\nA global replacement can join list items, table rows and captions into one paragraph. If the original is a scan with very little selectable text, try [OCR](/ocr-pdf/) on a sample page before spending time cleaning up an empty conversion.",
+    "tool": "pdf-to-word",
+    "tags": [
+      "Document preparation",
+      "PDF to Word"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to add a reference number to selected PDF pages",
+    "slug": "add-reference-number-to-selected-pdf-pages",
+    "description": "Stamp a shared project code on specific PDF sheets and check adjacent pages, existing footers and the placement of the label.",
+    "body": "Use a short text stamp when several pages need the same reference code. The pages field controls which sheets receive it, so you can leave a title page or appendix untouched.\n\n## Stamp a three-page section\n\n[Add Text to PDF](/add-text-to-pdf/) runs in your browser.\n\n1. Choose an unused corner on every target page. In a document with a cover, inspect viewer positions rather than relying on printed page labels.\n2. Enter a code such as REF-204. Choose the position, font and size, then enter 2-4 for a three-page section.\n3. Open the output and inspect pages 1 and 5 as well as the stamped pages. Make sure the new label does not obscure a footnote or logo.\n\n## Can each page have a different number?\n\nUse [Add Page Numbers](/add-page-numbers/) for a running sequence. A repeated text stamp is useful for a shared project identifier. Correct a mistaken code by returning to the unstamped original so two overlapping labels do not remain on the page.",
+    "tool": "add-text-to-pdf",
+    "tags": [
+      "Document preparation",
+      "Add Text to PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to add a DRAFT watermark without covering PDF text",
+    "slug": "pdf-draft-watermark-readable-text",
+    "description": "Choose opacity, position and size for a PDF draft watermark. Check small figures and learn how to mark just the review section.",
+    "body": "Test the watermark against your densest page and your lightest diagram. A mark that looks attractive on a blank cover can make table values hard to distinguish.\n\n## Choose the size and placement\n\n[Add Watermark](/add-watermark/) runs in your browser.\n\n1. Start with a short word such as DRAFT. A long sentence needs smaller lettering or more space across the page.\n2. Try a single angled mark with low opacity. Check the palest annotation, a bold heading and a number with a decimal point.\n3. Print one sample in grayscale or review a monochrome preview. Adjust the opacity until the document status stays visible without drowning out the content.\n\n## Can I watermark just the review section?\n\nSeparate the relevant pages, watermark that section and merge it back in order. Keep the clean original for the final release. A watermark communicates status, but it does not prevent copying or editing.",
+    "tool": "add-watermark",
+    "tags": [
+      "Document preparation",
+      "Add Watermark"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to merge numbered PDFs in the right filename order",
+    "slug": "merge-pdf-files-in-filename-order",
+    "description": "Use numeric filename prefixes and chapter checks to keep PDFs in the intended order when merging more than nine files.",
+    "body": "Give filenames the same number of digits before selecting a large group. Alphabetical sorting can place Chapter-10 before Chapter-2, even though the second chapter belongs earlier.\n\n## Use a sequence that survives ordinary sorting\n\n[Merge PDF](/merge-pdf/) runs in your browser.\n\n1. For twelve chapters, name the copies Chapter-01 through Chapter-12. For a hundred or more, use three digits from the start.\n2. Select the files and inspect their actual order in the merger. File pickers can return items in an order different from the one you clicked.\n3. Check the transitions around chapters 2, 9 and 10 in the finished document. Compare the total page count with the sum of the inputs.\n\n## Where should an introduction or appendix go?\n\nUse 00 for front matter and a number after the last chapter for the appendix. If the files already have meaningful names, add the number as a prefix so readers can still recognize each section.",
+    "tool": "merge-pdf",
+    "tags": [
+      "Document preparation",
+      "Merge PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to make a short PDF portfolio from a larger collection",
+    "slug": "shorten-pdf-portfolio-for-email",
+    "description": "Build a six-page portfolio from a longer PDF, preserve complete projects and check page references before emailing.",
+    "body": "Select complete projects before reducing image quality. A short portfolio with a clear project sequence can stay readable at a smaller file size than a heavily compressed full archive.\n\n## Choose a six-page selection\n\n[Extract Pages](/extract-pages/) runs in your browser.\n\n1. Keep a cover, two spreads of two pages each and a final contact page. Suppose those occur at positions 1, 6-7, 12-13 and 24.\n2. Enter 1,6-7,12-13,24 to produce a single six-page selection. Check that each project still has its opening description and finished result.\n3. Read the short version from start to finish. Remove outdated contents references in the source if they point to omitted work.\n\n## What if the attachment is still too large?\n\nCheck whether one full-page photograph dominates the file. Resize that image in the design source before another export, or compare a compressed copy. Inspect fine lines and small captions at the size the reader will see.",
+    "tool": "extract-pages",
+    "tags": [
+      "Document preparation",
+      "Extract Pages"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to proofread a PDF after changing fonts",
+    "slug": "proofread-pdf-after-font-change",
+    "description": "Compare exports after a typeface change to find missing words, clipped labels, broken accents and newly wrapped lines.",
+    "body": "Run a text comparison and a visual review as separate checks. A font substitution can move text onto a new page without changing a single word.\n\n## Compare two exports of the same document\n\n[Compare PDF](/compare-pdf/) runs in your browser.\n\n1. Export the original and revised versions using the same paper size. Record the page count of each and note where the final paragraph begins.\n2. Compare the PDFs with whitespace normalization enabled. Look first for missing words or symbols and check flagged lines in context.\n3. Review headings, narrow table cells and lines containing accents or special characters at high zoom. Inspect the final line of each text box for clipping.\n\n## Why did the report flag so many lines?\n\nA wider font can shift a word onto the next line throughout the document. Compare a short section at a time and read through each transition. A clean text report alone cannot tell you whether a label has run outside its box.",
+    "tool": "compare-pdf",
+    "tags": [
+      "Document preparation",
+      "Compare PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to trim a black scanner border from one side of a PDF",
+    "slug": "remove-black-scanner-border-pdf",
+    "description": "Trim a dark scan edge in millimeters while keeping page numbers and notes. Handle alternating sides and tilted pages.",
+    "body": "Trim the affected edge only. A black band along the left side of a scan usually needs a different adjustment from a gray shadow that crosses the text.\n\n## Measure the edge on a sample\n\n[Crop PDF](/crop-pdf/) runs in your browser.\n\n1. Find a page where the text comes closest to the band. Look for small page numbers, binding marks and handwritten notes in the same area.\n2. Set the other three margins to zero. Try a small left trim, such as 3 mm, on a single page and compare it with the original.\n3. If the border alternates sides, group the affected page numbers by edge. Apply separate crops to each group and inspect a page from both groups.\n\n## What if the band is diagonal?\n\nA rectangular crop can remove too much paper at one end of a tilted scan. Straighten or rescan the sheet first. If the shadow overlaps letters, trimming cannot restore the missing strokes.",
+    "tool": "crop-pdf",
+    "tags": [
+      "Document preparation",
+      "Crop PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to scan handwritten notes without losing pencil diagrams",
+    "slug": "scan-handwritten-notes-with-pencil-diagrams",
+    "body": "Compare an ordinary color capture with a cleaned scan before processing a whole notebook. Automatic cleanup can improve dark ink while washing out light construction lines.\n\n## Capture a representative notebook page\n\n[Scan to PDF](/scan-to-pdf/) runs in your browser.\n\n1. Choose a page with the faintest pencil, a colored annotation and text near the binding. Photograph it in even light with the camera parallel to the page.\n2. Generate one PDF with cleanup enabled and another with it disabled. Compare the arrowheads, decimal points and erased corrections in both copies.\n3. Use the clearer setting for similar pages. If only a few diagrams need color, process them separately and merge the sections in notebook order.\n\n## How can I check a long notebook quickly?\n\nMake a list of page numbers that contain diagrams before starting. Inspect those pages at full size in the final PDF and count the chapter starts. Keep the original photographs until you have checked the smallest labels.",
+    "tool": "scan-to-pdf",
+    "tags": [
+      "Document preparation",
+      "Scan to PDF"
+    ],
+    "published": true,
+    "description": "Compare cleaned and color scans of notebook pages to keep pencil lines, small annotations and diagram labels readable."
+  }
+]

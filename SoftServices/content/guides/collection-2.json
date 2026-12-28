@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Why a PDF marked 200 KB can fail a 200 KB upload limit",
+    "slug": "pdf-under-200kb-upload-rejected",
+    "description": "Find out why a form rejects a PDF labeled 200 KB. Check exact bytes, strict limits and combined attachment sizes before compressing again.",
+    "body": "Read the actual byte count in file properties. A file manager can round the display, and the form may apply a strict comparison to the unrounded value.\n\n## Find the reason for the rejection\n\n[Compress PDF](/compress-pdf/) runs in your browser.\n\n1. Check whether the instructions say under 200 KB or up to 200 KB. If the form requires fewer than 200,000 bytes, a 200,001-byte file fails even though its label may say 200 KB.\n2. Try Light compression first for documents with searchable text. For a photo scan, try Recommended on a separate copy and check the new size.\n3. Open the downloaded version and inspect small print. Select that copy in the upload form and verify its filename before submitting.\n\n## What if a much smaller file still fails?\n\nCheck whether the portal limits all attachments together. Three 90,000-byte files total 270,000 bytes. Also check the accepted format and page count before sacrificing more image quality.",
+    "tool": "compress-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Compress PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to compress a PDF CV and keep the text selectable",
+    "slug": "compress-cv-pdf-keep-text-selectable",
+    "description": "Reduce the size of a PDF resume while checking search, copied text, reading order and portfolio links before submitting an application.",
+    "body": "Start with Light compression for a CV exported from a word processor. In PdfSolution, Recommended and Extreme render pages as images, which can remove the text a reader wants to select.\n\n## Test the CV before and after\n\n[Compress PDF](/compress-pdf/) runs in your browser.\n\n1. Search for an uncommon word in a project title. Copy a full line into a plain text editor and check the spelling and order.\n2. Run Light on the original. Compare file sizes, repeat the word search and open your portfolio link.\n3. If the file is still large, resize the portrait in the source document or remove a full-page background. Export again and rerun the same checks.\n\n## Can a readable CV still have broken text?\n\nYes. A PDF can display two neat columns while copied text alternates between them. Try [PDF to Text](/pdf-to-text/) to inspect reading order. If headings interrupt sentences, simplify the source layout and export another copy.",
+    "tool": "compress-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Compress PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "Why a PDF can get larger after compression",
+    "slug": "pdf-larger-after-compression",
+    "description": "Learn why a text-heavy PDF can grow during compression and compare a sample photo page with a text page before processing the full report.",
+    "body": "A small PDF may contain mostly text and drawing instructions. Replacing those instructions with pictures of every page can require more space, even when the pictures use JPEG compression.\n\n## Work out where the bytes come from\n\n[Compress PDF](/compress-pdf/) runs in your browser.\n\n1. Zoom in on the letters. If they stay sharp and you can select them, the document may contain very little image data to shrink.\n2. Check the original and output sizes. PdfSolution keeps the original when the new version would be the same size or larger.\n3. For a long report, extract a representative photo page and a typical text page. Try compression on each sample before deciding how to revise the source.\n\n## Should I compress the same download again?\n\nRepeated image encoding can blur fine details without saving much space. Change one setting at a time and return to the original for each trial. If both trials meet the limit, keep the one with clearer labels.",
+    "tool": "compress-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Compress PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to scan a batch of receipts into one readable PDF",
+    "slug": "scan-receipts-phone-one-pdf",
+    "description": "Photograph faded receipts, handle long slips with overlapping pictures and check that each expense appears in the finished PDF.",
+    "body": "Photograph each receipt separately and arrange the pictures in the order of your expense list. A photo of several receipts on one sheet often makes the smallest totals difficult to read.\n\n## Capture long and faded receipts\n\n[Scan to PDF](/scan-to-pdf/) runs in your browser.\n\n1. Lay the receipt flat under indirect light. Line up the phone with the paper and check that the date and final amount are both inside the frame.\n2. For a very long receipt, take two pictures with one shared line. The overlap shows where the second picture continues.\n3. Add the images in sequence. Compare a copy with cleanup enabled against one without it, especially where the ink is faint.\n\n## How do I check that every receipt is present?\n\nMatch the first and last visible totals against your list. If nine receipts produce ten pages, check whether a long receipt accounts for the extra page. Avoid counting the shared line twice.",
+    "tool": "scan-to-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Scan to PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to make a color PDF readable in grayscale",
+    "slug": "print-colour-pdf-charts-in-grayscale",
+    "description": "Test a chart in grayscale, preserve distinctions between lines and choose a print workflow that keeps searchable text in your original.",
+    "body": "Test the busiest chart before converting a complete report. Two colors that look different on screen can become nearly identical shades of gray on paper.\n\n## Check the chart without relying on color\n\n[Grayscale PDF](/grayscale-pdf/) runs in your browser.\n\n1. Extract a page with a legend, thin lines and small labels. Convert the sample and print it using the intended printer settings.\n2. Follow each line from its legend to the last data point. If two lines merge, add direct labels, markers or dashed strokes in the source chart.\n3. Regenerate the PDF and compare a second proof. Verify that pale table shading still separates adjacent rows.\n\n## Will the converted PDF keep searchable text?\n\nPdfSolution creates grayscale images of the pages. Keep the original for searching and copying. If preserving text is essential and you only need paper copies, try the printer's grayscale setting on the original instead.",
+    "tool": "grayscale-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Grayscale PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to crop wide PDF margins for a tablet or e-reader",
+    "slug": "crop-pdf-margins-for-tablet-reading",
+    "description": "Trim white borders from PDF pages for easier tablet reading. Check alternating book margins, headers and wide illustrations before cropping.",
+    "body": "Trim empty space around the page so the viewer can display the text at a larger scale. Cropping changes the visible area and leaves the original line breaks in place.\n\n## Choose margins for a facing-page book\n\n[Crop PDF](/crop-pdf/) runs in your browser.\n\n1. Inspect a left page, a right page and a chapter opener. Books often alternate the wider binding margin between sides.\n2. Enter small trims in millimeters. Start with 5 mm on each side and set top and bottom to zero if you need running headers and page numbers.\n3. Try a short range before applying the crop to the book. View the result in portrait mode and inspect the outer edges of wide figures.\n\n## Can I crop away a private note?\n\nA PDF crop can leave content outside the visible area. Remove the note in the source document before distributing a copy. Keep the cropped version for reading rather than treating it as a privacy edit.",
+    "tool": "crop-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Crop PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "PDF opens in a browser but fails in a desktop reader",
+    "slug": "pdf-opens-in-browser-but-not-reader",
+    "description": "Diagnose incomplete downloads and damaged PDFs, then check whether a repaired copy still has the original text, pictures and form fields.",
+    "body": "Save a fresh copy of the actual PDF and test it in both viewers. A browser tab may be showing an earlier cached document while a partial download is sitting on disk.\n\n## Separate a bad download from a damaged PDF\n\n[Repair PDF](/repair-pdf/) runs in your browser.\n\n1. Compare the saved size with the source listing if one is available. A zero-byte file needs another download.\n2. Open the local file in your browser and move to the last page. If the original source is available, request a fresh export before attempting repairs.\n3. Run repair on a duplicate. Check the page count, the final paragraph and a page containing an image or form field.\n\n## Why does the repaired file look right but lose search?\n\nIf the document structure cannot be rebuilt, PdfSolution can try rebuilding from rendered pages. That fallback can preserve the appearance while losing searchable text and interactive fields. Keep the original for any future recovery work.",
+    "tool": "repair-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Repair PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "Why a filled PDF form prints blank and how to flatten a copy",
+    "slug": "filled-pdf-form-blank-when-printed",
+    "description": "Troubleshoot missing form entries in print preview, flatten supported PDF fields and check the longest answer before printing.",
+    "body": "If values appear on screen but disappear in print preview, save a separate flattened copy. Flattening can turn supported form fields into ordinary page content.\n\n## Check whether the values were saved\n\n[Flatten PDF](/flatten-pdf/) runs in your browser.\n\n1. Close and reopen the filled file before processing it. If the values have already disappeared, fill it again in a compatible reader and save the changes.\n2. Flatten the saved copy. Keep the editable version under a different name in case someone asks for a correction.\n3. Inspect every checkbox and the last line of the longest field. Print just the affected page before printing the whole form.\n\n## What does no form fields found mean?\n\nThe document may contain annotations, a scanned page or a form type this tool cannot read. Try printing from the application where the entries are visible. If a recipient requires interactive fields, send the editable version they request.",
+    "tool": "flatten-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Flatten PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "Why a PDF browser tab shows the wrong title after renaming",
+    "slug": "pdf-tab-shows-wrong-title",
+    "description": "Change the title stored inside a PDF and find out why a browser might still show an old template name after the file is renamed.",
+    "body": "The filename and the title inside the PDF are separate values. A viewer can display the document title even after you rename the file on your computer.\n\n## Correct an old template title\n\n[Edit PDF Metadata](/edit-pdf-metadata/) runs in your browser.\n\n1. Open the PDF properties and note the title. A document named Spring-Catalog.pdf might still carry Winter Draft inside it.\n2. Set the title to the intended publication name. Check the author and subject at the same time, particularly if the document started as a template.\n3. Save the edited copy, close the old tab and reopen the new file. Check properties again before replacing the hosted copy.\n\n## Why do different viewers still show different names?\n\nSome viewers prefer the filename. Others read the title field or show cached information. Give the filename and title consistent names. If future exports keep restoring the old wording, fix the title in the source document too.",
+    "tool": "edit-pdf-metadata",
+    "tags": [
+      "PDF troubleshooting",
+      "Edit PDF Metadata"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to find wording changes between two PDF versions",
+    "slug": "compare-two-pdf-revisions-text",
+    "description": "Compare two PDF revisions for changed wording and figures. Learn which visual differences require a separate side-by-side check.",
+    "body": "Compare the text in two revisions when you need to locate a changed sentence or number. The report is most useful for documents with a readable text layer and similar layouts.\n\n## Make the comparison easier to read\n\n[Compare PDF](/compare-pdf/) runs in your browser.\n\n1. Open both files and copy the same paragraph from each into plain text. Check whether words appear in the intended order.\n2. Choose the old file first and the revised copy second. Use the whitespace option if repeated spaces create distracting differences.\n3. Look up each important change in the original pages. A line that moved to a new column can look like deleted and added text.\n\n## Can this catch a replacement logo?\n\nA text comparison can miss a changed image, font or signature. Inspect the pages side by side for visual differences. For a scan with no selectable text, use OCR on a working copy and confirm any flagged figures against the page images.",
+    "tool": "compare-pdf",
+    "tags": [
+      "PDF troubleshooting",
+      "Compare PDF"
+    ],
+    "published": true
+  }
+]

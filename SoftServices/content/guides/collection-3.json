@@ -1,0 +1,122 @@
+[
+  {
+    "title": "How to extract Urdu text from a scanned PDF",
+    "slug": "urdu-ocr-scanned-pdf-to-text",
+    "description": "Extract Urdu writing from a PDF scan, choose a suitable OCR output and check punctuation, numbers and mixed right-to-left text.",
+    "body": "Choose Urdu as the document language and Plain text as the output if you want an editable transcript. For a searchable copy with the original page appearance, choose Searchable PDF.\n\n## Test a difficult paragraph first\n\n[OCR PDF](/ocr-pdf/) uses server processing. Sign in before choosing your file.\n\n1. Pick a sample that includes small dots, numerals and a line of punctuation. A large title alone gives a poor indication of how body text will convert.\n2. Straighten the page and remove excessive blank borders from the sample. Keep all marks above and below the writing inside the crop.\n3. Open the resulting text in an editor with right-to-left paragraph direction. Compare unfamiliar names and every digit with the scan.\n\n## Why do English words appear in the wrong place?\n\nMixed writing directions can affect display. Copy one line into a second editor with right-to-left support before moving characters by hand. If a full English page occurs in the document, process it separately with English selected.",
+    "tool": "ocr-pdf",
+    "tags": [
+      "Document conversion",
+      "OCR PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "OCR to TXT or searchable PDF? How to choose the output",
+    "slug": "ocr-plain-text-or-searchable-pdf",
+    "description": "Choose between searchable PDF and editable TXT with a simple OCR trial that tests image captions, reading order and search accuracy.",
+    "body": "Choose TXT when the next task is editing words. Choose a searchable PDF when readers need to find a phrase and see it on the original scanned page.\n\n## Try both formats on a sample\n\n[OCR PDF](/ocr-pdf/) uses server processing. Sign in before choosing your file.\n\n1. Use a page with a heading, a photograph and a caption. Make a note of a distinctive phrase in the caption.\n2. Generate a searchable PDF. Search for the phrase and check that the match lands on the right line.\n3. Generate plain text from the same input. Check where the caption appears in relation to the paragraph it describes.\n\n## Which format should I keep for an archive?\n\nKeep the original scan as the reference. A searchable copy helps readers navigate, while a corrected transcript helps with reuse. An OCR error can remain invisible in a PDF until someone searches for the affected word. Check unusual spellings and recurring reference numbers before indexing a collection.",
+    "tool": "ocr-pdf",
+    "tags": [
+      "Document conversion",
+      "OCR PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "Why copying from a PDF gives strange characters",
+    "slug": "pdf-copy-paste-garbled-characters",
+    "description": "Diagnose strange characters when copying PDF text. Test individual letters, column order and OCR recovery on a single page.",
+    "body": "Try extracting a short sample as plain text. If the result is unreadable even though the page looks clear, the document may have an unreliable mapping between visible characters and text.\n\n## Identify the failure before converting\n\n[PDF to Text](/pdf-to-text/) runs in your browser.\n\n1. Copy a heading, a sentence and a number into a plain text editor. Look for swapped letters, missing symbols or words that run together.\n2. Extract the same page as TXT. If the characters are correct but paragraphs are mixed, investigate the page layout and column order.\n3. If individual letters remain wrong, export a new PDF from the source document when possible. Otherwise try [OCR](/ocr-pdf/) on a clearly rendered sample.\n\n## Why can I select letters but still get the wrong text?\n\nA viewer can draw a letter correctly even when its stored character value is unexpected. Search for a familiar name in the recovered text and verify it against the visual page before using the transcript.",
+    "tool": "pdf-to-text",
+    "tags": [
+      "Document conversion",
+      "PDF to Text"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to keep page references when converting a PDF to TXT",
+    "slug": "extract-pdf-text-keep-page-breaks",
+    "description": "Keep physical page markers in a TXT transcript, verify quotations across page breaks and recover text from isolated scanned pages.",
+    "body": "Enable page separators before extracting text. The markers make it easier to trace a quote back to the physical page where it appeared.\n\n## Build a transcript you can check\n\n[PDF to Text](/pdf-to-text/) runs in your browser.\n\n1. Find a distinctive phrase near the bottom of the second page and another near the top of the third.\n2. Convert the document with separators enabled. Locate both phrases in the text editor and inspect the boundary between them.\n3. If you remove recurring headers or footers, keep an untouched copy with the markers intact. Record the printed page label separately when it differs from the viewer position.\n\n## Why is one section empty between markers?\n\nThat page may be a scan embedded in an otherwise digital report. Check whether you can select a word on the original page. If you cannot, extract just that page, run OCR and label the recovered text with its original position.",
+    "tool": "pdf-to-text",
+    "tags": [
+      "Document conversion",
+      "PDF to Text"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to fix mixed columns after PDF to Markdown conversion",
+    "slug": "fix-two-column-pdf-markdown-reading-order",
+    "description": "Fix mixed paragraphs, misplaced sidebars and line-ending hyphens when converting two-column PDF articles into Markdown.",
+    "body": "Read the last line of the left column and the first line of the right column before converting. Those two lines give you a quick test for whether the resulting text follows the intended reading order.\n\n## Rebuild a two-column article\n\n[PDF to Markdown](/pdf-to-markdown/) runs in your browser.\n\n1. Find a page where both columns start at a similar height. Mark the opening words of each column in your notes.\n2. Convert the page and search for those words in Markdown. If the output jumps between columns, move complete paragraphs into the order shown on the page.\n3. Preview the Markdown. Check whether a repeated publication name has become a heading or a sidebar has interrupted a sentence.\n\n## Should I remove every line-ending hyphen?\n\nReview each one in context. A word divided at a line break can usually be joined, while a term such as well-known needs its hyphen. Compare the final paragraph against the original before applying changes across a document.",
+    "tool": "pdf-to-markdown",
+    "tags": [
+      "Document conversion",
+      "PDF to Markdown"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to convert a TXT file to PDF with aligned columns",
+    "slug": "convert-txt-to-pdf-aligned-columns",
+    "description": "Keep a plain text inventory aligned in a PDF with fixed-width type, consistent spaces and a simple check for wrapped values.",
+    "body": "Use a monospace font for text tables built with spaces. Courier gives letters and digits equal width, which helps columns stay lined up when you export.\n\n## Prepare a plain text inventory\n\n[Text to PDF](/text-to-pdf/) runs in your browser.\n\n1. Open the TXT file in a fixed-width editor. Replace tabs with spaces using the editor's tab conversion command so that columns start at predictable positions.\n2. Choose Courier and a page size. Inspect the longest item description and the row with the most digits.\n3. If a row wraps, reduce the font slightly or shorten the headings. Reopen the output and check that quantities still line up with their product names.\n\n## Why do values still drift in some rows?\n\nThe source may use a different number of spaces before each value. Correct the alignment in the source first. For long descriptions and frequent edits, a spreadsheet gives each field its own cell and is easier to maintain.",
+    "tool": "text-to-pdf",
+    "tags": [
+      "Document conversion",
+      "Text to PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to fix the last column getting cut off in an Excel PDF",
+    "slug": "excel-to-pdf-last-column-cut-off",
+    "description": "Fit all spreadsheet columns across a PDF page without forcing a long table onto one sheet. Diagnose scaling and print area problems.",
+    "body": "Look at the spreadsheet's print preview before converting. A final column on a second sheet often means the print area, paper orientation or scaling needs adjustment.\n\n## Fit the width without shrinking every row\n\n[Excel to PDF](/excel-to-pdf/) uses server processing. Sign in before choosing your file.\n\n1. Set the print area to the cells you actually need. Check for accidentally formatted blank columns far to the right.\n2. For a wide sheet, try landscape orientation. Set the width to one page and leave the height flexible so a long table can continue vertically.\n3. Save a copy of the workbook and convert it. Inspect the last column on each PDF page and compare the last row with the source.\n\n## What if the PDF still differs from the preview?\n\nConversion engines can use different fonts and page metrics. Give the last column more room by narrowing empty space elsewhere. If the exact layout is essential, compare the result with a PDF exported directly from the spreadsheet application.",
+    "tool": "excel-to-pdf",
+    "tags": [
+      "Document conversion",
+      "Excel to PDF"
+    ],
+    "published": true
+  },
+  {
+    "title": "Why PDF to Excel drops leading zeros from product codes",
+    "slug": "pdf-to-excel-missing-leading-zeros",
+    "description": "Check product identifiers after PDF table extraction. Restore fixed-width codes carefully and spot decimal separator mistakes.",
+    "body": "A code such as 00427 can become 427 when Excel receives it as a number. Treat product identifiers as text before using them to match records.\n\n## Check the identifier column\n\n[PDF to Excel](/pdf-to-excel/) uses server processing. Sign in before choosing your file.\n\n1. Compare several short codes with the PDF. Include a code that begins with zero and another that contains a letter.\n2. If the source always uses five digits, a helper formula such as =TEXT(A2,\"00000\") can produce a five-character value from 427. Check the result against the source before copying it as a value.\n3. For variable-length codes, recover the exact characters from the PDF or the original data export. Changing the cell format to Text after conversion cannot recover missing digits.\n\n## What about decimal commas?\n\nPdfSolution's table converter removes commas when interpreting numeric values. Check an example such as 12,50 against the source before calculating totals. A decimal separator interpreted as a thousands separator changes the value substantially.",
+    "tool": "pdf-to-excel",
+    "tags": [
+      "Document conversion",
+      "PDF to Excel"
+    ],
+    "published": true
+  },
+  {
+    "title": "Why text is not editable after PDF to PowerPoint conversion",
+    "slug": "pdf-to-powerpoint-cannot-edit-slide-text",
+    "description": "Find out why a converted PowerPoint slide behaves like a picture and how to rebuild just the slides that need editable text.",
+    "body": "PdfSolution places each rendered PDF page on a slide as an image. This preserves the page's appearance, but clicking a heading selects the picture instead of a text box.\n\n## Choose a workflow for the changes you need\n\n[PDF to Powerpoint](/pdf-to-powerpoint/) uses server processing. Sign in before choosing your file.\n\n1. For a presentation that only needs reordering, move the image slides into sequence and add speaker notes in your slide editor.\n2. If a slide needs a new title or revised figures, rebuild that slide using native text boxes. Copy the wording from the original PDF or extract it as text.\n3. Compare the rebuilt slide with the original at presentation size. Check line breaks, chart labels and any footnotes.\n\n## Why does a portrait page look stretched?\n\nThe converter takes its slide dimensions from the first page. If the PDF mixes page proportions, group pages with matching dimensions before converting. Alternatively place each page image on a slide manually and maintain its original aspect ratio.",
+    "tool": "pdf-to-powerpoint",
+    "tags": [
+      "Document conversion",
+      "PDF to Powerpoint"
+    ],
+    "published": true
+  },
+  {
+    "title": "How to show PowerPoint animation steps in a static PDF",
+    "slug": "powerpoint-to-pdf-missing-animations",
+    "description": "Turn animated slide reveals into a sequence of printable pages and give video slides a useful still image and caption.",
+    "body": "A PDF handout needs a separate page for each stage readers must see. A slide with several animated objects in the same position can become unreadable when exported as a single still page.\n\n## Turn an animation into a sequence\n\n[Powerpoint to PDF](/powerpoint-to-pdf/) uses server processing. Sign in before choosing your file.\n\n1. Make a copy of the presentation. For a diagram that reveals three layers, duplicate the slide until you have three copies.\n2. On the first copy leave only the first layer. On the second show the first two. On the third show the completed diagram. Remove animation effects from the handout copies.\n3. Convert the presentation and move through the PDF one page at a time. Check that labels stay in the same place as each new layer appears.\n\n## How should I handle a video?\n\nUse a still image with a short caption explaining the key moment. Include a readable address to an authorized recording if readers need the full demonstration. Check whether the handout still makes sense when printed.",
+    "tool": "powerpoint-to-pdf",
+    "tags": [
+      "Document conversion",
+      "Powerpoint to PDF"
+    ],
+    "published": true
+  }
+]
