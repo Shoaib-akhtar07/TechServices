@@ -1,3 +1,4 @@
+import { boundedBody } from '@/lib/server/bounded.mjs';
 import { getAccess } from '@/lib/server/auth';
 import { consume, getDailyLimit } from '@/lib/server/usage';
 import { toDocx, toPdf } from '@/lib/editors/export-doc';
@@ -60,11 +61,14 @@ export async function POST(req) {
   if (Number(req.headers.get('content-length') || 0) > MAX_BYTES) return fail('This document is too large to export (25 MB max). Try smaller images.', 413);
 
   let body;
+  const input = boundedBody(req, MAX_BYTES);
   try {
-    body = await req.json();
+    body = await input.body.json();
   } catch {
+    if (input.exceeded()) return fail('Request too large.', 413);
     return fail('Invalid request.', 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return fail("Invalid request.", 400);
   const title = str(body.title, 120) || 'Untitled';
 
   let blob, ext;

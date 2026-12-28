@@ -1,3 +1,4 @@
+import { boundedBody } from '@/lib/server/bounded.mjs';
 import { getAccess } from '@/lib/server/auth';
 import { SERVER_PROCESSORS, UserError, zipResults } from '@/lib/server/premium';
 import { consume } from '@/lib/server/usage';
@@ -66,9 +67,11 @@ export async function POST(req, { params }) {
   if (len > MAX_BYTES * 1.05) return fail('Files are too large. The Pro limit is 100 MB.', 413);
 
   let form;
+  const input = boundedBody(req, MAX_BYTES * 1.05);
   try {
-    form = await req.formData();
+    form = await input.body.formData();
   } catch {
+    if (input.exceeded()) return fail('Request too large.', 413);
     return fail('Upload failed. Please try again.', 400);
   }
   const uploads = form.getAll('files').filter((f) => typeof f === 'object' && f.size > 0);

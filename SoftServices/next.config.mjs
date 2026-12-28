@@ -5,11 +5,16 @@ const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  poweredByHeader: false,
   // Files in /public are not content-hashed, so Next serves them with max-age=0 and the browser
   // re-checks them on every visit. Let the browser keep them (the pdf.js worker is ~1 MB).
   async headers() {
+    const common = { source: "/:path*", headers: [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    ] };
     const week = 'public, max-age=604800, stale-while-revalidate=86400';
-    return [
+    return [common,
       { source: '/pdf.worker.min.js', headers: [{ key: 'Cache-Control', value: week }] },
       { source: '/icon.svg', headers: [{ key: 'Cache-Control', value: week }] },
       { source: '/manifest.webmanifest', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }] },

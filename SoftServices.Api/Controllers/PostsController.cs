@@ -98,8 +98,8 @@ public class PostsController(AppDbContext db, CurrentUser current, IWebHostEnvir
             var term = q.Trim();
             query = query.Where(x => EF.Functions.Like(x.Title, $"%{term}%") || EF.Functions.Like(x.Description, $"%{term}%"));
         }
-        var total = await query.CountAsync();
-        var items = await query.OrderByDescending(x => x.PublishedAt).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        var total = await query.CountAsync(HttpContext.RequestAborted);
+        var items = await query.OrderByDescending(x => x.PublishedAt).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(HttpContext.RequestAborted);
         return Ok(new { page, pageSize, total, items = items.Select(Summary) });
     }
 
@@ -115,9 +115,9 @@ public class PostsController(AppDbContext db, CurrentUser current, IWebHostEnvir
     [HttpGet("{slug}")]
     public async Task<IActionResult> Get(string slug)
     {
-        var post = await Visible(db.Posts.Include(x => x.Author)).FirstOrDefaultAsync(x => x.Slug == slug);
+        var post = await Visible(db.Posts.AsNoTracking().Include(x => x.Author)).FirstOrDefaultAsync(x => x.Slug == slug, HttpContext.RequestAborted);
         if (post is null) return NotFound(new { error = "Article not found." });
-        await db.Posts.Where(x => x.Id == post.Id).ExecuteUpdateAsync(s => s.SetProperty(x => x.Views, x => x.Views + 1));
+        await db.Posts.Where(x => x.Id == post.Id).ExecuteUpdateAsync(s => s.SetProperty(x => x.Views, x => x.Views + 1), HttpContext.RequestAborted);
         return Ok(Full(post));
     }
 
@@ -201,7 +201,7 @@ public class PostsController(AppDbContext db, CurrentUser current, IWebHostEnvir
 
         // Check the file really starts like an image of that type (the browser-sent type can be faked).
         var head = new byte[12];
-        await using (var s = file.OpenReadStream()) _ = await s.ReadAsync(head);
+        await using (var s = file.OpenReadStream()) _ = await s.ReadAtLeastAsync(head, head.Length, false, HttpContext.RequestAborted);
         var looksRight = ext switch
         {
             ".jpg" => head[0] == 0xFF && head[1] == 0xD8,
@@ -212,12 +212,22 @@ public class PostsController(AppDbContext db, CurrentUser current, IWebHostEnvir
         };
         if (!looksRight) return BadRequest(new { error = "This file is not a valid image." });
 
-        var dir = Path.Combine(env.WebRootPath ?? Path.Combine(env.ContentRootPath, "wwwroot"), "uploads", DateTime.UtcNow.ToString("yyyy-MM"));
+        var month = DateTime.UtcNow.ToString("yyyy-MM");
+        var dir = Path.Combine(env.WebRootPath ?? Path.Combine(env.ContentRootPath, "wwwroot"), "uploads", month);
         Directory.CreateDirectory(dir);
         var name = $"{Guid.NewGuid():N}{ext}";
-        await using (var target = System.IO.File.Create(Path.Combine(dir, name)))
-            await file.CopyToAsync(target);
-        var url = $"{Request.Scheme}://{Request.Host}/uploads/{DateTime.UtcNow:yyyy-MM}/{name}";
+        var path = Path.Combine(dir, name);
+        try
+        {
+            await using var target = System.IO.File.Create(path);
+            await file.CopyToAsync(target, HttpContext.RequestAborted);
+        }
+        catch
+        {
+            System.IO.File.Delete(path);
+            throw;
+        }
+        var url = $"{Request.Scheme}://{Request.Host}/uploads/{month}/{name}";
         return Ok(new { url });
     }
 

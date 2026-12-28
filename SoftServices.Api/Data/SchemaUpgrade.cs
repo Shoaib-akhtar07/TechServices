@@ -10,22 +10,17 @@ public static class SchemaUpgrade
 {
     public static async Task RunAsync(AppDbContext db)
     {
-        await AddColumnAsync(db, "Users", "SuspendedAt", sqlite: "TEXT NULL", sqlServer: "datetime2 NULL");
-    }
-
-    private static async Task AddColumnAsync(AppDbContext db, string table, string column, string sqlite, string sqlServer)
-    {
         if (db.Database.IsSqlite())
         {
             var exists = await db.Database
-                .SqlQueryRaw<int>($"SELECT COUNT(*) AS \"Value\" FROM pragma_table_info('{table}') WHERE name = '{column}'")
+                .SqlQueryRaw<int>("SELECT COUNT(*) AS \"Value\" FROM pragma_table_info('Users') WHERE name = 'SuspendedAt'")
                 .SingleAsync();
-            if (exists == 0) await db.Database.ExecuteSqlRawAsync($"ALTER TABLE \"{table}\" ADD COLUMN \"{column}\" {sqlite}");
+            if (exists == 0) await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"Users\" ADD COLUMN \"SuspendedAt\" TEXT NULL");
         }
         else if (db.Database.IsSqlServer())
         {
             await db.Database.ExecuteSqlRawAsync(
-                $"IF COL_LENGTH('{table}', '{column}') IS NULL ALTER TABLE [{table}] ADD [{column}] {sqlServer}");
+                "IF COL_LENGTH('Users', 'SuspendedAt') IS NULL ALTER TABLE [Users] ADD [SuspendedAt] datetime2 NULL");
         }
     }
 }
