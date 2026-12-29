@@ -1,4 +1,5 @@
 'use client';
+import { checkoutAvailable } from '@/lib/plan-offers.mjs';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -17,7 +18,7 @@ export default function PricingClient({ plans, currency, methods, canRenew, test
   const plan = plans[period];
   const isPro = !!session?.user?.pro;
   const money = (n) => fmtPrice(n, currency);
-  const anyMethod = methods.stripe || methods.paypal || methods.manual;
+  const anyMethod = checkoutAvailable(methods);
 
   const subscribe = async (method) => {
     setError('');
@@ -109,12 +110,12 @@ export default function PricingClient({ plans, currency, methods, canRenew, test
           </ul>
           {isPro && !(canRenew && methods.manual) ? (
             <Link href="/account/" className="btn-secondary mt-8 w-full justify-center">You’re Pro — manage account</Link>
+          ) : !anyMethod ? (
+            <p className="mt-8 rounded-xl bg-slate-100 p-4 text-center text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">Online payments are coming soon.</p>
           ) : !session ? (
             <button onClick={() => subscribe()} className="btn-gold mt-8 w-full">
               <Crown className="h-5 w-5" /> Create account & subscribe
             </button>
-          ) : !anyMethod ? (
-            <p className="mt-8 rounded-xl bg-slate-100 p-4 text-center text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">Online payments are coming soon.</p>
           ) : (
             <div className="mt-8 space-y-3">
               {methods.stripe && !isPro && (

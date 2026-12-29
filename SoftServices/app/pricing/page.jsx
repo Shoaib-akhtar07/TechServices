@@ -1,3 +1,4 @@
+import { planOffers } from '@/lib/plan-offers.mjs';
 import JsonLd from '@/components/JsonLd';
 import PricingClient from '@/components/PricingClient';
 import { getAccess, testBillingEnabled } from '@/lib/server/auth';
@@ -41,13 +42,7 @@ export default async function Pricing() {
               name: `${SITE.name} Pro`,
               description: 'Subscription that unlocks server-powered PDF tools: PDF to Office, Office to PDF, OCR, protect and unlock PDF.',
               brand: { '@type': 'Brand', name: SITE.name },
-              offers: Object.values(plans).map((p) => ({
-                '@type': 'Offer',
-                name: `${SITE.name} Pro ${p.label}`,
-                price: String(p.price),
-                priceCurrency: currency,
-                url: `${SITE.url}/pricing/`,
-              })),
+              offers: planOffers(SITE, plans, currency, methods),
             },
             { '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
           ],
