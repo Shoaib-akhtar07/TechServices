@@ -31,10 +31,11 @@ export async function sessionToken() {
  * Call the API. `token`: undefined = use the current session, null = anonymous, string = this token.
  * Returns the parsed JSON. Throws ApiError (with the API's `error` message) on a non-2xx response.
  */
-export async function api(path, { method = 'GET', body, token, headers: extra } = {}) {
+export async function api(path, { method = 'GET', body, token, signal, headers: extra } = {}) {
   const auth = token === undefined ? await sessionToken() : token;
   const res = await fetch(`${API_URL}/api${path}`, {
     method,
+    signal,
     headers: {
       ...(body !== undefined && { 'Content-Type': 'application/json' }),
       ...(auth && { Authorization: `Bearer ${auth}` }),

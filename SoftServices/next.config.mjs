@@ -6,6 +6,16 @@ const nextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    const host = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://pdfsolutiobtools.com').hostname;
+    if (host !== 'pdfsolutiobtools.com') return [];
+    return [{
+      source: '/:path((?!api(?:/|$)|_next(?:/|$)|admin(?:/|$)|account(?:/|$)).*)',
+      has: [{ type: 'host', value: 'www[.]pdfsolutiobtools[.]com' }],
+      destination: 'https://pdfsolutiobtools.com/:path',
+      permanent: true,
+    }];
+  },
   // Files in /public are not content-hashed, so Next serves them with max-age=0 and the browser
   // re-checks them on every visit. Let the browser keep them (the pdf.js worker is ~1 MB).
   async headers() {

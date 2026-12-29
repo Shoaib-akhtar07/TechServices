@@ -1,6 +1,6 @@
 'use server';
 import { redirect } from 'next/navigation';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { api, apiUpload, ApiError, clearSiteCache, toSiteUploadUrl } from '@/lib/server/api';
 import { requireAdmin } from '@/lib/server/admin';
 import { SETTINGS, saveSettings, clearSetting } from '@/lib/server/settings';
@@ -46,6 +46,7 @@ const checked = (formData, key) => formData.getAll(key).at(-1) === '1';
 /** Public pages are cached; after a change, rebuild all of them (header, footer, sitemap included). */
 const refreshSite = () => {
   clearSiteCache();
+  revalidateTag('public-guide-links');
   revalidatePath('/', 'layout');
 };
 

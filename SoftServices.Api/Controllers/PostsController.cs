@@ -99,7 +99,7 @@ public class PostsController(AppDbContext db, CurrentUser current, IWebHostEnvir
             query = query.Where(x => EF.Functions.Like(x.Title, $"%{term}%") || EF.Functions.Like(x.Description, $"%{term}%"));
         }
         var total = await query.CountAsync(HttpContext.RequestAborted);
-        var items = await query.OrderByDescending(x => x.PublishedAt).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(HttpContext.RequestAborted);
+        var items = await query.OrderByDescending(x => x.PublishedAt).ThenBy(x => x.Slug).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(HttpContext.RequestAborted);
         return Ok(new { page, pageSize, total, items = items.Select(Summary) });
     }
 

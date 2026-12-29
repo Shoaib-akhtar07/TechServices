@@ -1,3 +1,4 @@
+import GuideLinks from '@/components/GuideLinks';
 import Link from 'next/link';
 import { ShieldCheck, Zap, Infinity as InfinityIcon, Smartphone, Moon, Package, Crown } from 'lucide-react';
 import ToolGrid from '@/components/ToolGrid';
@@ -150,6 +151,7 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      <GuideLinks />
     </>
   );
 }

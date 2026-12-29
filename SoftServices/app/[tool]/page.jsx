@@ -1,3 +1,4 @@
+import GuideLinks from '@/components/GuideLinks';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CheckCircle2, ShieldCheck } from 'lucide-react';
@@ -225,6 +226,8 @@ export default async function ToolPage({ params }) {
 
         {tool.from && tool.to && <RelatedConversions from={tool.from} to={tool.to} visible={featured} />}
       </article>
+
+      {!tool.variant && <GuideLinks tool={tool} />}
 
       {hasComparison && (
         <p className="mx-auto mt-12 max-w-4xl px-4 text-sm text-slate-600 dark:text-slate-400">

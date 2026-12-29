@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 import { api, apiOrNull, getSiteConfig } from './api';
 import { SITE } from '@/lib/site';
 import { TOOLS, getTool, relatedTools } from '@/lib/tools';
@@ -75,11 +76,11 @@ export async function listRelatedTools(slug, n) {
 /** API post → the shape the pages use ({ body: blocks, date: 'YYYY-MM-DD' }). */
 const toPost = (p) => ({ ...p, body: p.body || [], date: p.date || String(p.publishedAt).slice(0, 10) });
 
-async function allPages(path) {
+async function allPages(path, signal) {
   const items = [];
   for (let page = 1; page <= 50; page++) {
     const sep = path.includes('?') ? '&' : '?';
-    const r = await api(`${path}${sep}page=${page}&pageSize=50`, path.startsWith('/posts/manage') ? {} : { token: null });
+    const r = await api(`${path}${sep}page=${page}&pageSize=50`, path.startsWith('/posts/manage') ? {} : { token: null, signal });
     items.push(...r.items);
     if (items.length >= r.total || !r.items.length) break;
   }
@@ -116,3 +117,22 @@ export const findPost = cache(async (slug) => {
     return POSTS.find((p) => p.slug === slug) || null;
   }
 });
+
+// Public summaries only. Never put /posts/manage, drafts or a session in this cache.
+const publicGuideIndex = unstable_cache(async () => {
+  const rows = await allPages('/posts', AbortSignal.timeout(2500));
+  return rows.map(({slug, title, description, tool}) => ({slug, title, description, tool}));
+}, ['public-guide-links-v1'], { tags: ['public-guide-links'], revalidate: 300 });
+
+export async function guideLinks(slug) {
+  try {
+    const posts = await publicGuideIndex();
+    if (slug) return posts.filter(p => p.tool === slug).slice(0, 3);
+    const selected = ['compress-pdf', 'merge-pdf', 'ocr-pdf']
+      .map(tool => posts.find(p => p.tool === tool)).filter(Boolean);
+    return [...new Set([...selected, ...posts])].slice(0, 3);
+  } catch {
+    // A guide service outage must not disable the PDF tool or advertise missing pages.
+    return [];
+  }
+}
